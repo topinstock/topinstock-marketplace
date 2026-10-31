@@ -14,8 +14,8 @@ const BRANDS: Brand[] = [
   {
     name: 'Grünberg',
     category: 'Veselă & Oale Inox',
-    productsCount: '80+ produse',
-    href: '/produse?search=grunberg',
+    productsCount: '700+ produse',
+    href: '/oale/c?brand=Grünberg',
   },
   {
     name: 'Victronic',

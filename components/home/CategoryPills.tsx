@@ -26,8 +26,8 @@ const CATEGORY_ITEMS: CategoryItemData[] = [
     image: '/images/product_headphones.jpg',
   },
   {
-    label: 'Oale & Inox',
-    count: '160+ produse',
+    label: 'Oale & Inox Grünberg',
+    count: '180+ produse',
     href: '/oale/c',
     image: '/images/promo_cookware.jpg',
   },

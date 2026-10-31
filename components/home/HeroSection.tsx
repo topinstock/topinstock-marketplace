@@ -99,11 +99,11 @@ const SLIDES: Slide[] = [
   },
   {
     image: '/images/promo_cookware.jpg',
-    badge: '🍳 GĂTIT & BUCĂTĂRIE',
-    title: 'Seturi Oale & Inox',
-    highlight: 'Calitate Profesională',
-    desc: 'Inox alimentar cu bază termică multistrat pentru preparate gustoase.',
-    ctaText: 'Vezi Oalele',
+    badge: '🍳 GĂTIT & BUCĂTĂRIE • GRÜNBERG',
+    title: 'Seturi Oale & Inox Grünberg',
+    highlight: 'Gama Profesională Grünberg',
+    desc: 'Oale, cratițe și tigăi din inox alimentar Grünberg cu bază termică multistrat pentru gătit profesional.',
+    ctaText: 'Vezi Oalele Grünberg',
     ctaHref: '/oale/c',
   },
 ];
@@ -385,14 +385,14 @@ export default function HeroSection() {
 
         {/* Hero Sidebar Promo Cards */}
         <div className="flex flex-col sm:flex-row lg:flex-col gap-4">
-          {/* Card 1: Teal / Marine - Seturi Oale & Inox */}
+          {/* Card 1: Teal / Marine - Seturi Oale & Inox Grünberg */}
           <Link
             href="/oale/c"
             className="flex-1 min-h-[195px] rounded-3xl p-6 text-white flex flex-col justify-between relative overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-marketplace hover:shadow-marketplace-hover group border border-[#008fa8]/40 bg-slate-950"
           >
             <Image
               src="/images/promo_cookware.jpg"
-              alt="Seturi Oale & Inox"
+              alt="Seturi Oale & Inox Grünberg"
               fill
               loading="lazy"
               fetchPriority="low"
@@ -403,15 +403,15 @@ export default function HeroSection() {
 
             <div className="relative z-10">
               <span className="inline-block text-[#29DCFA] font-bold text-xs uppercase tracking-wider mb-1">
-                Gătit &amp; Bucătărie
+                Gătit &amp; Bucătărie • Grünberg
               </span>
               <h3 className="text-xl sm:text-2xl font-black leading-tight drop-shadow-sm text-white">
-                Seturi Oale &amp; Inox
+                Seturi Oale &amp; Inox Grünberg
               </h3>
             </div>
 
             <div className="relative z-10 flex items-center justify-between text-xs font-bold text-white mt-4 pt-3 border-t border-white/20">
-              <span className="group-hover:text-[#29DCFA] transition-colors">Descoperă colecția</span>
+              <span className="group-hover:text-[#29DCFA] transition-colors">Descoperă gama Grünberg</span>
               <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-[#29DCFA] group-hover:text-slate-950 transition-all">
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
               </div>
