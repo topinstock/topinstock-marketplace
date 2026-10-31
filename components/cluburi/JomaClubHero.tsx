@@ -42,38 +42,58 @@ export default function JomaClubHero() {
               sizes="(max-width: 1280px) 100vw, 1280px"
             />
 
-            {/* Premium Big Typography Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 sm:via-slate-950/50 to-transparent flex items-center z-10">
-              <div className="max-w-[620px] px-6 sm:px-12 text-white">
-                <div className="mb-3">
-                  <span className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
-                    <ShieldCheck size={14} className="text-slate-950" />
+            {/* Distributed Designer Sports Overlay (Accent maxim pe poze, text distribuit curat) */}
+            <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-between p-4 sm:p-8">
+              {/* Top Bar: Distributed Badges */}
+              <div className="flex items-center justify-between gap-3 w-full">
+                <div className="pointer-events-auto">
+                  <span className="inline-flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-amber-400/60 text-amber-300 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider shadow-xl">
+                    <ShieldCheck size={14} className="text-amber-400" />
                     <span>DISTRIBUITOR OFICIAL JOMA</span>
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.95] mb-3 drop-shadow-lg">
-                  <span className="text-white block">PREȚ LA CERERE</span>
-                  <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent block mt-1">
-                    PENTRU ECHIPE
+                <div className="pointer-events-auto hidden sm:block">
+                  <span className="inline-flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-sky-400/50 text-sky-200 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider shadow-xl">
+                    <Sparkles size={13} className="text-sky-300" />
+                    <span>PERSONALIZARE LA CERERE • STEMĂ &amp; NUME</span>
                   </span>
-                </h1>
+                </div>
+              </div>
 
-                <p className="text-slate-200 text-sm sm:text-base leading-relaxed mb-6 font-medium max-w-[480px]">
-                  Echipamente și treninguri complete pentru cluburi și academii. Comenzi pe proiect de <strong className="text-amber-300 font-black">MINIM 10 BUCĂȚI</strong> cu personalizare inclusă la cerere.
-                </p>
+              {/* Bottom Bar: Floating Offer Card & Actions without covering the players */}
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 w-full">
+                {/* Bottom Left Card */}
+                <div className="pointer-events-auto max-w-[460px] bg-slate-950/85 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-400">
+                      Echipamente &amp; Treninguri Complete
+                    </span>
+                    <span className="text-slate-500">•</span>
+                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-300">
+                      Minim 10 comenzi
+                    </span>
+                  </div>
+                  <h1 className="text-xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
+                    PREȚ LA CERERE <span className="text-amber-300">PENTRU ECHIPE</span>
+                  </h1>
+                  <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1.5">
+                    Comenzi pe proiect pentru cluburi și academii • Orice model de trening Joma.
+                  </p>
+                </div>
 
-                <div className="flex items-center gap-3 flex-wrap">
+                {/* Bottom Right Actions */}
+                <div className="pointer-events-auto flex items-center gap-2.5 sm:gap-3 flex-wrap self-start sm:self-end">
                   <button
                     onClick={scrollToForm}
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm px-7 py-3.5 rounded-full shadow-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer uppercase tracking-wider"
+                    className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-2xl transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer uppercase tracking-wider border border-amber-300/40"
                   >
-                    <FileText size={16} />
-                    <span>Solicită Ofertă Personalizată</span>
+                    <FileText size={15} />
+                    <span>Solicită Ofertă</span>
                   </button>
                   <a
                     href="#catalog-joma"
-                    className="inline-flex items-center gap-2 bg-slate-900/80 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-full border border-slate-700 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 bg-slate-950/80 hover:bg-slate-900 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-slate-700/80 transition-colors cursor-pointer backdrop-blur-md"
                   >
                     <span>Vezi Modelele ↓</span>
                   </a>
