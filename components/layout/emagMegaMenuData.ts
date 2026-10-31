@@ -411,6 +411,17 @@ export const EMAG_CATALOG: EmagCategory[] = [
     topBrands: ['Desigual', 'Joma', 'Wrangler'],
     groups: [
       {
+        title: 'Joma Sport (Original)',
+        href: '/joma/c',
+        items: [
+          { name: 'Toate Produsele Joma', href: '/joma/c', badge: 'OFICIAL' },
+          { name: 'Haine & Îmbrăcăminte Sport', href: '/haine/c', badge: 'NOU' },
+          { name: 'Treninguri Personalizabile Echipe', href: '/cluburi-fotbal', badge: 'MINIM 10' },
+          { name: 'Tricouri & Hanorace Joma', href: '/joma/c' },
+          { name: 'Pantaloni & Jachete Joma', href: '/joma/c' },
+        ],
+      },
+      {
         title: 'Bărbați',
         href: '/geci-barbati/c',
         items: [

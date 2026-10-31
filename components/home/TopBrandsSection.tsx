@@ -12,6 +12,18 @@ interface Brand {
 
 const BRANDS: Brand[] = [
   {
+    name: 'Joma Sport',
+    category: 'Echipamente & Haine Sport',
+    productsCount: '4.000+ produse',
+    href: '/joma/c',
+  },
+  {
+    name: 'Joma Teamwear',
+    category: 'Treninguri Echipe (Personalizabile)',
+    productsCount: 'Preț la cerere (min. 10)',
+    href: '/cluburi-fotbal',
+  },
+  {
     name: 'Grünberg',
     category: 'Veselă & Oale Inox',
     productsCount: '700+ produse',
