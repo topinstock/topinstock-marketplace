@@ -73,6 +73,7 @@ export const metadata: Metadata = {
 
 import ClientCartDrawer from '@/components/cart/ClientCartDrawer';
 import MobileBottomNav from '@/components/layout/MobileBottomNav';
+import SiteWatermark from '@/components/layout/SiteWatermark';
 import { SEOManager } from '@/lib/seo';
 
 // ============================================
@@ -108,6 +109,8 @@ export default function RootLayout({
         <MobileBottomNav />
         {/* Site footer */}
         <Footer />
+        {/* Creator watermark badge */}
+        <SiteWatermark />
       </body>
     </html>
   );

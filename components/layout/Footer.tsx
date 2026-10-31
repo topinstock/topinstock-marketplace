@@ -170,14 +170,24 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright bar */}
-        <div className="border-t border-white/10 py-5 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
-          <span>© {new Date().getFullYear()} TOPinStock S.R.L. Toate drepturile rezervate.</span>
-          <div className="flex items-center gap-3">
-            <Link href="/termeni" className="hover:text-slate-300">Termeni & Condiții</Link>
-            <span>·</span>
-            <Link href="/confidentialitate" className="hover:text-slate-300">Confidențialitate</Link>
-            <span>·</span>
-            <Link href="/cookies" className="hover:text-slate-300">Politica Cookie-uri</Link>
+        <div className="border-t border-white/10 py-5 flex flex-col md:flex-row justify-between items-center text-[11px] text-slate-400 gap-3">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <span>© {new Date().getFullYear()} TOPinStock S.R.L. Toate drepturile rezervate.</span>
+            <div className="flex items-center gap-2.5 text-slate-500">
+              <Link href="/termeni" className="hover:text-slate-300 transition-colors">Termeni &amp; Condiții</Link>
+              <span>·</span>
+              <Link href="/confidentialitate" className="hover:text-slate-300 transition-colors">Confidențialitate</Link>
+              <span>·</span>
+              <Link href="/cookies" className="hover:text-slate-300 transition-colors">Politica Cookie-uri</Link>
+            </div>
+          </div>
+
+          {/* Made by Watermark / Signature on Bottom Right */}
+          <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full shadow-xs">
+            <span className="text-slate-500 font-medium">Made by</span>
+            <span className="font-extrabold text-white tracking-wide hover:text-[#29DCFA] transition-colors">
+              Răducanu Igor Daniel
+            </span>
           </div>
         </div>
       </div>
