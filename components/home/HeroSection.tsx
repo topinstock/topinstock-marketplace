@@ -213,59 +213,69 @@ export default function HeroSection() {
                   </div>
                 ) : slide.isJomaClub ? (
                   /* ── Banner Joma: Distributed Designer Sports Layout (Accent pe poze, text distribuit curat) ── */
-                  <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-between p-4 sm:p-7">
-                    {/* TOP BAR: Distributed Badges (Left & Right) */}
-                    <div className="flex items-center justify-between gap-3 w-full">
-                      {/* Top Left: Official Distributor Pill */}
-                      <div className="pointer-events-auto">
-                        <span className="inline-flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-amber-400/60 text-amber-300 text-[10px] sm:text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-xl">
-                          <ShieldCheck size={13} className="text-amber-400" />
-                          <span>DISTRIBUITOR OFICIAL JOMA</span>
-                        </span>
-                      </div>
+                  <>
+                    <Link
+                      href={slide.ctaHref}
+                      className="absolute inset-0 z-0 cursor-pointer"
+                      aria-label="Distribuitor Oficial Joma - Echipamente & Treninguri Echipe"
+                    />
+                    <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-between p-3.5 sm:p-7">
+                      {/* TOP BAR: Distributed Badges (Left & Right) */}
+                      <div className="flex items-center justify-between gap-3 w-full">
+                        {/* Top Left: Official Distributor Pill */}
+                        <div className="pointer-events-auto">
+                          <Link
+                            href={slide.ctaHref}
+                            className="inline-flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-amber-400/60 text-amber-300 text-[10px] sm:text-xs font-black px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full uppercase tracking-wider shadow-xl hover:bg-slate-900 transition-colors"
+                          >
+                            <ShieldCheck size={13} className="text-amber-400 shrink-0" />
+                            <span>DISTRIBUITOR OFICIAL JOMA</span>
+                          </Link>
+                        </div>
 
-                      {/* Top Right: Customization Feature Pill */}
-                      <div className="pointer-events-auto hidden sm:block">
-                        <span className="inline-flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-sky-400/50 text-sky-200 text-[10px] sm:text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-xl">
-                          <Sparkles size={12} className="text-sky-300" />
-                          <span>PERSONALIZARE LA CERERE • STEMĂ &amp; NUME</span>
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* BOTTOM BAR: Distributed Information & CTA without covering players */}
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 w-full">
-                      {/* Bottom Left: Sleek Floating Team Offer Card (Glassmorphic, unobtrusive) */}
-                      <div className="pointer-events-auto max-w-[430px] bg-slate-950/85 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 shadow-2xl">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">
-                            Echipamente &amp; Treninguri
-                          </span>
-                          <span className="text-slate-500">•</span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-                            Minim 10 comenzi
+                        {/* Top Right: Customization Feature Pill */}
+                        <div className="pointer-events-auto hidden sm:block">
+                          <span className="inline-flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-sky-400/50 text-sky-200 text-[10px] sm:text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-xl">
+                            <Sparkles size={12} className="text-sky-300 shrink-0" />
+                            <span>PERSONALIZARE LA CERERE • STEMĂ &amp; NUME</span>
                           </span>
                         </div>
-                        <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-white leading-tight">
-                          PREȚ LA CERERE <span className="text-amber-300">PENTRU ECHIPE</span>
-                        </h2>
-                        <p className="text-[11px] sm:text-xs text-slate-300 font-medium mt-1 line-clamp-1 sm:line-clamp-none">
-                          Orice model Joma • Personalizare la cerere pentru cluburi și academii.
-                        </p>
                       </div>
 
-                      {/* Bottom Right: High-Impact Sports Action CTA Button */}
-                      <div className="pointer-events-auto self-start sm:self-end">
-                        <Link
-                          href={slide.ctaHref}
-                          className="group inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm px-6 py-3 rounded-full shadow-2xl transition-all duration-300 hover:-translate-y-0.5 active:scale-95 uppercase tracking-wider cursor-pointer border border-amber-300/40"
-                        >
-                          <span>{slide.ctaText}</span>
-                          <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                        </Link>
+                      {/* BOTTOM BAR: Distributed Information & CTA without covering players */}
+                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 w-full">
+                        {/* Bottom Left: Sleek Floating Team Offer Card (Glassmorphic, unobtrusive) */}
+                        <div className="pointer-events-auto max-w-[420px] bg-slate-950/85 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4 shadow-2xl">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-amber-400">
+                              Echipamente &amp; Treninguri
+                            </span>
+                            <span className="text-slate-500">•</span>
+                            <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                              Minim 10 comenzi
+                            </span>
+                          </div>
+                          <h2 className="text-base sm:text-2xl font-black uppercase tracking-tight text-white leading-tight">
+                            PREȚ LA CERERE <span className="text-amber-300">PENTRU ECHIPE</span>
+                          </h2>
+                          <p className="text-[10px] sm:text-xs text-slate-300 font-medium mt-1 line-clamp-1 sm:line-clamp-none">
+                            Orice model Joma • Personalizare la cerere pentru cluburi și academii.
+                          </p>
+                        </div>
+
+                        {/* Bottom Right: High-Impact Sports Action CTA Button */}
+                        <div className="pointer-events-auto self-start sm:self-end">
+                          <Link
+                            href={slide.ctaHref}
+                            className="group inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-2xl transition-all duration-300 hover:-translate-y-0.5 active:scale-95 uppercase tracking-wider cursor-pointer border border-amber-300/40"
+                          >
+                            <span>{slide.ctaText}</span>
+                            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </>
                 ) : slide.isBlackFridayBrazi ? (
                   /* ── Banner Brazi de Crăciun: Design Minimalist ── */
                   <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 sm:via-slate-950/50 to-transparent flex items-center">

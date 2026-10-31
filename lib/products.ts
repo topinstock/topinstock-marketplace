@@ -524,20 +524,22 @@ export async function getCatalogProducts(
 
     const andConditions: Prisma.ProductWhereInput[] = [];
 
-    // Search: Multi-term word splitting over indexed title, sku, attributes, and Bohmann SEO aliases
+    // Search: Multi-term word splitting over indexed title, sku, attributes, category, and SEO aliases
     if (filters.search) {
       const searchTerms = filters.search.trim().split(/\s+/).filter(Boolean);
       const buildSearchOr = (term: string) => {
         const conds: any[] = [
-          { title: { contains: term } },
-          { sku: { contains: term } },
-          { attributes: { contains: term } },
+          { title: { contains: term, mode: 'insensitive' } },
+          { sku: { contains: term, mode: 'insensitive' } },
+          { attributes: { contains: term, mode: 'insensitive' } },
+          { category: { name: { contains: term, mode: 'insensitive' } } },
+          { category: { slug: { contains: term, mode: 'insensitive' } } },
         ];
         if (term.toLowerCase() === 'bohmann') {
           conds.push(
-            { sku: { startsWith: 'BH ' } },
-            { sku: { startsWith: 'BOH' } },
-            { sku: { startsWith: 'BH-' } }
+            { sku: { startsWith: 'BH ', mode: 'insensitive' } },
+            { sku: { startsWith: 'BOH', mode: 'insensitive' } },
+            { sku: { startsWith: 'BH-', mode: 'insensitive' } }
           );
         }
         return conds;
@@ -556,21 +558,22 @@ export async function getCatalogProducts(
       }
     }
 
-    // Brand filtering: matches title, normalized title, attributes, and Bohmann SEO aliases
+    // Brand filtering: matches title, normalized title, attributes, and SEO aliases
     if (filters.brand) {
       const brandList = filters.brand.split(',').map((b) => b.trim()).filter(Boolean);
       const buildBrandOr = (b: string) => {
         const bNorm = b.replace(/ü/gi, 'u');
         const conditions: any[] = [
-          { title: { contains: b } },
-          { title: { contains: bNorm } },
-          { attributes: { contains: b } },
+          { title: { contains: b, mode: 'insensitive' } },
+          { title: { contains: bNorm, mode: 'insensitive' } },
+          { attributes: { contains: b, mode: 'insensitive' } },
+          { category: { slug: { contains: b, mode: 'insensitive' } } },
         ];
         if (b.toLowerCase() === 'bohmann') {
           conditions.push(
-            { sku: { startsWith: 'BH ' } },
-            { sku: { startsWith: 'BOH' } },
-            { sku: { startsWith: 'BH-' } }
+            { sku: { startsWith: 'BH ', mode: 'insensitive' } },
+            { sku: { startsWith: 'BOH', mode: 'insensitive' } },
+            { sku: { startsWith: 'BH-', mode: 'insensitive' } }
           );
         }
         return conditions;

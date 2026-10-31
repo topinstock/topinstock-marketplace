@@ -28,17 +28,19 @@ export async function GET(req: NextRequest) {
       isPublished: true,
     };
 
+    const buildWordOr = (w: string) => [
+      { title: { contains: w, mode: 'insensitive' } },
+      { sku: { contains: w, mode: 'insensitive' } },
+      { attributes: { contains: w, mode: 'insensitive' } },
+      { category: { name: { contains: w, mode: 'insensitive' } } },
+      { category: { slug: { contains: w, mode: 'insensitive' } } },
+    ];
+
     if (words.length === 1) {
-      searchWhere.OR = [
-        { title: { contains: words[0] } },
-        { sku: { contains: words[0] } },
-      ];
+      searchWhere.OR = buildWordOr(words[0]);
     } else if (words.length > 1) {
       searchWhere.AND = words.map((w) => ({
-        OR: [
-          { title: { contains: w } },
-          { sku: { contains: w } },
-        ],
+        OR: buildWordOr(w),
       }));
     }
 

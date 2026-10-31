@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { JOMA_TRACKSUIT_MODELS } from '@/lib/data/jomaModels';
 import { Send, CheckCircle2, ShieldAlert, Sparkles, Users, Phone, Mail, Building, FileText } from 'lucide-react';
 
@@ -19,6 +19,19 @@ export default function JomaQuoteForm({ initialModel, initialColor }: JomaQuoteF
   const [quantity, setQuantity] = useState<number>(15);
   const [sizesNote, setSizesNote] = useState('');
   const [notes, setNotes] = useState('');
+
+  // Keep state synced with props when user clicks a card in the catalog grid
+  useEffect(() => {
+    if (initialModel) {
+      setSelectedModel(initialModel);
+    }
+  }, [initialModel]);
+
+  useEffect(() => {
+    if (initialColor) {
+      setSelectedColor(initialColor);
+    }
+  }, [initialColor]);
 
   // Customization options
   const [crest, setCrest] = useState(true);
@@ -207,19 +220,29 @@ export default function JomaQuoteForm({ initialModel, initialColor }: JomaQuoteF
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
                     <FileText size={14} className="text-amber-400" />
-                    <span>Model Trening Joma Selectat *</span>
+                    <span>Model Echipament / Trening / Tricou Joma *</span>
                   </label>
-                  <select
+                  <input
+                    type="text"
+                    required
+                    list="joma-models-list"
                     value={selectedModel}
                     onChange={(e) => setSelectedModel(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:border-sky-500 focus:outline-none transition-colors"
-                  >
+                    placeholder="Ex: Trening Joma Danubio IV / Tricou Aguila / alt model"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:border-sky-500 focus:outline-none transition-colors"
+                  />
+                  <datalist id="joma-models-list">
                     {JOMA_TRACKSUIT_MODELS.map((m) => (
-                      <option key={m.id} value={m.name}>
-                        {m.name} (Cod {m.code})
-                      </option>
+                      <option key={m.id} value={`${m.name} (Cod ${m.code})`} />
                     ))}
-                  </select>
+                    <option value="Trening Joma Danubio IV" />
+                    <option value="Trening Joma Academy IV" />
+                    <option value="Trening Joma Championship VII" />
+                    <option value="Trening Joma Phoenix II" />
+                    <option value="Tricou Joma Aguila" />
+                    <option value="Tricou Joma Combi" />
+                    <option value="Tricou Joma Winner" />
+                  </datalist>
                 </div>
 
                 {/* Quantity */}
