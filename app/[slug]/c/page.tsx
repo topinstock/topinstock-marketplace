@@ -189,6 +189,11 @@ export default async function EmagCategoryPage({
                     🍳 Colecția Oficială Grünberg • Inox Alimentar Profesional
                   </div>
                 )}
+                {categorySlug === 'biciclete-pentru-copii' && (
+                  <div className="inline-flex items-center gap-1.5 bg-white/15 text-amber-300 border border-amber-300/30 px-3 py-1 rounded-full text-xs font-bold mb-2 backdrop-blur-xs">
+                    🚴 Gama Oficială Splendor • Biciclete &amp; Vehicule Copii
+                  </div>
+                )}
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
                   {categoryName}
                 </h1>

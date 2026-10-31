@@ -424,14 +424,14 @@ export default function HeroSection() {
             </div>
           </Link>
 
-          {/* Card 2: Coral / Red Bestseller - Biciclete Copii */}
+          {/* Card 2: Coral / Red Bestseller - Biciclete Copii Splendor */}
           <Link
             href="/biciclete-pentru-copii/c"
             className="flex-1 min-h-[195px] rounded-3xl p-6 text-white flex flex-col justify-between relative overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-marketplace hover:shadow-marketplace-hover group border border-[#F5436A]/40 bg-slate-950"
           >
             <Image
               src="/images/promo_bike.jpg"
-              alt="Biciclete Copii"
+              alt="Biciclete Copii Splendor"
               fill
               loading="lazy"
               fetchPriority="low"
@@ -442,15 +442,15 @@ export default function HeroSection() {
 
             <div className="relative z-10">
               <span className="inline-block text-amber-200 font-bold text-xs uppercase tracking-wider mb-1">
-                Sport &amp; Timp Liber
+                Sport &amp; Timp Liber • Splendor
               </span>
               <h3 className="text-xl sm:text-2xl font-black leading-tight drop-shadow-sm text-white">
-                Biciclete pentru Copii
+                Biciclete Copii Splendor
               </h3>
             </div>
 
             <div className="relative z-10 flex items-center justify-between text-xs font-bold text-white mt-4 pt-3 border-t border-white/20">
-              <span className="group-hover:text-amber-200 transition-colors">Vezi bicicletele</span>
+              <span className="group-hover:text-amber-200 transition-colors">Descoperă gama Splendor</span>
               <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-[#F5436A] group-hover:text-white transition-all">
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
               </div>

@@ -42,6 +42,12 @@ const BRANDS: Brand[] = [
     href: '/produse?category=tigai',
   },
   {
+    name: 'Splendor',
+    category: 'Biciclete & Vehicule Copii',
+    productsCount: '25+ produse',
+    href: '/biciclete-pentru-copii/c?brand=Splendor',
+  },
+  {
     name: 'Royalty Line',
     category: 'Cuțite & Ustensile Bucătărie',
     productsCount: '20+ produse',
