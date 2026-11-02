@@ -1,22 +1,30 @@
-const https = require('https');
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
 
-https.get('https://teomarket.com/products', {
-  headers: {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    'X-Inertia': 'true',
-    'X-Inertia-Version': '52864a628b10bbb25991700a2ac57cac'
-  }
-}, res => {
-  let data = '';
-  res.on('data', chunk => data += chunk);
-  res.on('end', () => {
-    try {
-      const json = JSON.parse(data);
-      console.log('Categories count:', json.props.categories?.length);
-      console.log('Sample top-level categories:');
-      console.log(json.props.categories?.slice(0, 10).map(c => ({ id: c.id, name: c.name, slug: c.slug, childrenCount: c.children?.length })));
-    } catch (e) {
-      console.log('Error parsing JSON:', e.message);
+async function main() {
+  const categories = await prisma.category.findMany({
+    where: {
+      OR: [
+        { name: { contains: 'vopsea', mode: 'insensitive' } },
+        { name: { contains: 'par', mode: 'insensitive' } },
+        { name: { contains: 'păr', mode: 'insensitive' } },
+        { name: { contains: 'sampon', mode: 'insensitive' } },
+        { name: { contains: 'șampon', mode: 'insensitive' } },
+        { name: { contains: 'frumuse', mode: 'insensitive' } },
+        { name: { contains: 'cosmetic', mode: 'insensitive' } },
+        { name: { contains: 'barbat', mode: 'insensitive' } },
+        { name: { contains: 'bărbat', mode: 'insensitive' } },
+        { name: { contains: 'ingrijire', mode: 'insensitive' } },
+        { name: { contains: 'îngrijire', mode: 'insensitive' } },
+        { name: { contains: 'veinira', mode: 'insensitive' } }
+      ]
     }
   });
-}).on('error', console.error);
+
+  console.log(`Found ${categories.length} relevant categories:`);
+  for (const c of categories) {
+    console.log(`- ${c.name} (slug: ${c.slug}, id: ${c.id}, parentId: ${c.parentId})`);
+  }
+}
+
+main().catch(console.error).finally(() => prisma.$disconnect());

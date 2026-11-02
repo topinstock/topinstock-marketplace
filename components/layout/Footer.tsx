@@ -182,10 +182,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Made by Watermark / Signature on Bottom Right */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full shadow-xs">
-            <span className="text-slate-500 font-medium">Made by</span>
-            <span className="font-extrabold text-white tracking-wide hover:text-[#29DCFA] transition-colors">
+          {/* Discreet Creator Credit in Footer Bottom */}
+          <div className="text-[11px] text-slate-500 flex items-center gap-1">
+            <span>Made with precision by</span>
+            <span className="text-slate-300 font-medium hover:text-[#29DCFA] transition-colors">
               Răducanu Igor Daniel
             </span>
           </div>

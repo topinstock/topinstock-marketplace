@@ -69,3 +69,4 @@ async function updatePriceTo79() {
 }
 
 updatePriceTo79().catch(console.error).finally(() => prisma.$disconnect());
+
