@@ -315,7 +315,7 @@ export async function POST(request: Request) {
           status: 'PENDING',
           totalAmount: financials.totalAmount,
           shippingAddress: JSON.stringify(shippingAddressPayload),
-          paymentMethod: paymentMethod === 'card' ? 'CARD_ONLINE' : 'RAMBURS_CURIER',
+          paymentMethod: 'RAMBURS_CURIER',
           orderItems: { create: orderItemsData },
         },
       });

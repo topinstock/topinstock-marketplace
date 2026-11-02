@@ -1,4 +1,4 @@
-import { Truck, ShieldCheck, RotateCcw, CreditCard, Sparkles } from 'lucide-react';
+import { Truck, ShieldCheck, RotateCcw, Banknote } from 'lucide-react';
 
 const ADVANTAGES = [
   {
@@ -20,10 +20,10 @@ const ADVANTAGES = [
     color: 'from-amber-500/15 to-orange-500/20 text-amber-700',
   },
   {
-    icon: CreditCard,
-    title: 'Plată Securizată',
-    desc: 'Cu cardul sau ramburs la curier',
-    color: 'from-rose-500/15 to-pink-500/20 text-rose-700',
+    icon: Banknote,
+    title: 'Plată Ramburs',
+    desc: 'Direct la primirea coletului',
+    color: 'from-purple-500/15 to-indigo-500/20 text-indigo-700',
   },
 ];
 

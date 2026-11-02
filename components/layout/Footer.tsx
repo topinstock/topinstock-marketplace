@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Facebook, Instagram, Youtube, CreditCard, Truck, ShieldCheck, Phone, Mail, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Banknote, Truck, ShieldCheck, Phone, Mail, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -21,11 +21,11 @@ export default function Footer() {
 
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-white/10 text-emerald-400 flex items-center justify-center flex-shrink-0">
-              <CreditCard size={22} />
+              <Banknote size={22} />
             </div>
             <div>
-              <span className="font-bold text-white text-sm block">Plăți Securizate 100%</span>
-              <span className="text-xs text-slate-400">Card bancar online sau Ramburs la livrare</span>
+              <span className="font-bold text-white text-sm block">Plată Ramburs la Livrare</span>
+              <span className="text-xs text-slate-400">Plătești în siguranță direct la primirea coletului</span>
             </div>
           </div>
 
@@ -140,12 +140,8 @@ export default function Footer() {
         <div className="pt-6 pb-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           {/* Payment chips */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-semibold text-slate-300 mr-1">Plăți acceptate:</span>
-            <span className="bg-white/10 px-2 py-0.5 rounded text-[11px] font-bold text-white">VISA</span>
-            <span className="bg-white/10 px-2 py-0.5 rounded text-[11px] font-bold text-white">Mastercard</span>
-            <span className="bg-white/10 px-2 py-0.5 rounded text-[11px] font-bold text-white">Apple Pay</span>
-            <span className="bg-white/10 px-2 py-0.5 rounded text-[11px] font-bold text-white">Google Pay</span>
-            <span className="bg-white/10 px-2 py-0.5 rounded text-[11px] font-bold text-white">Ramburs</span>
+            <span className="font-semibold text-slate-300 mr-1">Plată acceptată:</span>
+            <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded text-[11px] font-bold">Ramburs la Curier (Cash sau POS)</span>
           </div>
 
           {/* ANPC & SAL Badges */}

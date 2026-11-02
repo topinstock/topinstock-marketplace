@@ -37,7 +37,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Ce opțiuni de plată am?',
-    a: 'Poți alege plata Ramburs la livrare (numerar direct la curier) sau plata online securizată cu Cardul Bancar (Visa, Mastercard) prin sistemul securizat 3D Secure.',
+    a: 'Plata comenzilor se realizează simplu și în deplină siguranță prin Ramburs la livrare (numerar direct la curier sau cu cardul la POS-ul mobil al curierului la primirea coletului).',
   },
   {
     q: 'Cum pot urmări statusul comenzii mele?',

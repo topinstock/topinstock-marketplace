@@ -69,16 +69,9 @@ export default function CheckoutPage() {
     }
   }, [user]);
 
-  const [paymentMethod, setPaymentMethod] = useState<'ramburs' | 'card'>('ramburs');
-  const [cardData, setCardData] = useState({
-    number: '',
-    name: '',
-    expiry: '',
-    cvc: '',
-  });
+  const paymentMethod = 'ramburs';
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isProcessingCard, setIsProcessingCard] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
   // Promo Code State
@@ -151,47 +144,6 @@ export default function CheckoutPage() {
     }
   }
 
-  // Card input change handlers with automatic formatting
-  function handleCardNumberChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const val = e.target.value.replace(/\D/g, '').slice(0, 16);
-    const formatted = val.replace(/(\d{4})(?=\d)/g, '$1 ');
-    setCardData((prev) => ({ ...prev, number: formatted }));
-    if (errors.cardNumber) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next.cardNumber;
-        return next;
-      });
-    }
-  }
-
-  function handleCardExpiryChange(e: React.ChangeEvent<HTMLInputElement>) {
-    let val = e.target.value.replace(/\D/g, '').slice(0, 4);
-    if (val.length >= 2) {
-      val = `${val.slice(0, 2)}/${val.slice(2)}`;
-    }
-    setCardData((prev) => ({ ...prev, expiry: val }));
-    if (errors.cardExpiry) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next.cardExpiry;
-        return next;
-      });
-    }
-  }
-
-  function handleCardCvcChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const val = e.target.value.replace(/\D/g, '').slice(0, 4);
-    setCardData((prev) => ({ ...prev, cvc: val }));
-    if (errors.cardCvc) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next.cardCvc;
-        return next;
-      });
-    }
-  }
-
   // Client validation
   function validate() {
     const newErrors: Record<string, string> = {};
@@ -210,22 +162,6 @@ export default function CheckoutPage() {
     }
     if (!formData.address.trim()) {
       newErrors.address = 'Introduceți adresa de livrare (stradă, număr etc.).';
-    }
-
-    if (paymentMethod === 'card') {
-      const cleanNum = cardData.number.replace(/\s+/g, '');
-      if (cleanNum.length < 15) {
-        newErrors.cardNumber = 'Introduceți numărul cardului (16 cifre).';
-      }
-      if (!cardData.name.trim()) {
-        newErrors.cardName = 'Introduceți numele de pe card.';
-      }
-      if (!cardData.expiry.trim() || cardData.expiry.length < 5) {
-        newErrors.cardExpiry = 'Format LL/AA.';
-      }
-      if (!cardData.cvc.trim() || cardData.cvc.length < 3) {
-        newErrors.cardCvc = 'Cod CVV 3 cifre.';
-      }
     }
 
     setErrors(newErrors);
@@ -288,10 +224,6 @@ export default function CheckoutPage() {
         throw new Error(data.error || 'A apărut o problemă la plasarea comenzii.');
       }
 
-      if (paymentMethod === 'card') {
-        setIsProcessingCard(true);
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }
 
       // Store summary in sessionStorage for the confirmation screen
       if (typeof window !== 'undefined') {
@@ -553,176 +485,28 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="space-y-3">
-                  {/* Option 1: Ramburs */}
-                  <label
-                    className={cn(
-                      'flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all',
-                      paymentMethod === 'ramburs'
-                        ? 'border-blue-700 bg-blue-50/40'
-                        : 'border-gray-200 hover:border-gray-300'
-                    )}
-                  >
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      value="ramburs"
-                      checked={paymentMethod === 'ramburs'}
-                      onChange={() => setPaymentMethod('ramburs')}
-                      className="w-4 h-4 text-blue-700 focus:ring-blue-600"
-                    />
-                    <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0">
-                      <Banknote size={22} />
+                  <div className="p-4 sm:p-5 rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 shadow-xs flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Banknote size={24} />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-bold text-gray-900">
-                        Ramburs la livrare (Cash la curier)
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        Plătești în numerar direct curierului la primirea coletului.
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="text-sm sm:text-base font-extrabold text-gray-900">
+                          Ramburs la livrare (Plată curier)
+                        </p>
+                        <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+                          Activ &amp; Sigur
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+                        Plătești în numerar sau cu cardul direct la curier la recepția coletului. Fără plăți anticipate, fără niciun risc.
                       </p>
                     </div>
-                  </label>
+                  </div>
 
-                  {/* Option 2: Card Online */}
-                  <div
-                    className={cn(
-                      'p-4 rounded-xl border-2 transition-all',
-                      paymentMethod === 'card'
-                        ? 'border-blue-700 bg-blue-50/40'
-                        : 'border-gray-200 hover:border-gray-300'
-                    )}
-                  >
-                    <label className="flex items-center gap-4 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        value="card"
-                        checked={paymentMethod === 'card'}
-                        onChange={() => setPaymentMethod('card')}
-                        className="w-4 h-4 text-blue-700 focus:ring-blue-600"
-                      />
-                      <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0">
-                        <CreditCard size={22} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                          <p className="text-sm font-bold text-gray-900">
-                            Card bancar online
-                          </p>
-                          <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">
-                            3D Secure Securizat
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-500">
-                          Plată securizată instant fără comision suplimentar (Visa, Mastercard, Maestro).
-                        </p>
-                      </div>
-                    </label>
-
-                    {/* Interactive Simulated Card Input Fields */}
-                    {paymentMethod === 'card' && (
-                      <div className="mt-4 pt-4 border-t border-blue-100/80 space-y-3.5 animate-in fade-in-50 duration-200">
-                        <div>
-                          <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                            Număr Card *
-                          </label>
-                          <div className="relative">
-                            <input
-                              type="text"
-                              value={cardData.number}
-                              onChange={handleCardNumberChange}
-                              placeholder="4000 1234 5678 9010"
-                              maxLength={19}
-                              className={cn(
-                                'w-full border rounded-xl px-4 py-2 text-sm font-mono tracking-wider text-gray-900 outline-none bg-white transition-all',
-                                errors.cardNumber
-                                  ? 'border-red-400 bg-red-50/20'
-                                  : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
-                              )}
-                            />
-                            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5 pointer-events-none">
-                              <span className="text-[10px] font-black text-blue-900 bg-blue-50 px-1 rounded">VISA</span>
-                              <span className="text-[10px] font-black text-rose-700 bg-rose-50 px-1 rounded">MC</span>
-                            </div>
-                          </div>
-                          {errors.cardNumber && (
-                            <p className="text-red-500 text-xs mt-1">{errors.cardNumber}</p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                            Nume Titular Card *
-                          </label>
-                          <input
-                            type="text"
-                            value={cardData.name}
-                            onChange={(e) => setCardData((prev) => ({ ...prev, name: e.target.value.toUpperCase() }))}
-                            placeholder="ION POPESCU"
-                            className={cn(
-                              'w-full border rounded-xl px-4 py-2 text-sm text-gray-900 uppercase outline-none bg-white transition-all',
-                              errors.cardName
-                                ? 'border-red-400 bg-red-50/20'
-                                : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
-                            )}
-                          />
-                          {errors.cardName && (
-                            <p className="text-red-500 text-xs mt-1">{errors.cardName}</p>
-                          )}
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3">
-                          <div>
-                            <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                              Valabilitate (LL/AA) *
-                            </label>
-                            <input
-                              type="text"
-                              value={cardData.expiry}
-                              onChange={handleCardExpiryChange}
-                              placeholder="12/28"
-                              maxLength={5}
-                              className={cn(
-                                'w-full border rounded-xl px-4 py-2 text-sm font-mono text-gray-900 outline-none bg-white transition-all',
-                                errors.cardExpiry
-                                  ? 'border-red-400 bg-red-50/20'
-                                  : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
-                              )}
-                            />
-                            {errors.cardExpiry && (
-                              <p className="text-red-500 text-xs mt-1">{errors.cardExpiry}</p>
-                            )}
-                          </div>
-
-                          <div>
-                            <label className="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                              Cod CVV / CVC *
-                            </label>
-                            <input
-                              type="password"
-                              value={cardData.cvc}
-                              onChange={handleCardCvcChange}
-                              placeholder="•••"
-                              maxLength={4}
-                              className={cn(
-                                'w-full border rounded-xl px-4 py-2 text-sm font-mono text-gray-900 outline-none bg-white transition-all',
-                                errors.cardCvc
-                                  ? 'border-red-400 bg-red-50/20'
-                                  : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
-                              )}
-                            />
-                            {errors.cardCvc && (
-                              <p className="text-red-500 text-xs mt-1">{errors.cardCvc}</p>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-1.5 text-[11px] text-gray-500 pt-1">
-                          <Lock size={12} className="text-emerald-600" />
-                          <span>Conexiune criptată SSL 256-bit • Datele nu sunt salvate</span>
-                        </div>
-                      </div>
-                    )}
+                  <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-500">
+                    <CreditCard size={16} className="text-gray-400 shrink-0" />
+                    <span>Plata online cu cardul este temporar indisponibilă (procesator de plăți în curs de integrare).</span>
                   </div>
                 </div>
               </div>
@@ -893,12 +677,7 @@ export default function CheckoutPage() {
                       : "bg-gray-200 text-gray-500 cursor-not-allowed shadow-none"
                   )}
                 >
-                  {isProcessingCard ? (
-                    <div className="flex items-center gap-2">
-                      <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Se autorizează 3D Secure...</span>
-                    </div>
-                  ) : isSubmitting ? (
+                  {isSubmitting ? (
                     <div className="flex items-center gap-2">
                       <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       <span>Se procesează comanda...</span>

@@ -25,8 +25,8 @@ export default function CumCumparPage() {
     },
     {
       num: '04',
-      title: 'Alege modalitatea de plată',
-      desc: 'Optează pentru plata Ramburs la livrare (numerar la curier) sau Card bancar online 3D Secure pentru procesare instantă fără comisioane.',
+      title: 'Modalitatea de plată',
+      desc: 'Plata se efectuează în deplină siguranță prin Ramburs la livrare (numerar direct la curier la recepția coletului). Fără plăți anticipate.',
     },
     {
       num: '05',
