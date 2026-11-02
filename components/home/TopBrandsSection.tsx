@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Award, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 interface Brand {
   name: string;
@@ -11,6 +11,12 @@ interface Brand {
 }
 
 const BRANDS: Brand[] = [
+  {
+    name: 'Veinira',
+    category: 'Vopsele & Șampoane Colorante',
+    productsCount: '8 produse oficiale',
+    href: '/produse?search=veinira',
+  },
   {
     name: 'Joma Sport',
     category: 'Echipamente & Haine Sport',
@@ -42,10 +48,10 @@ const BRANDS: Brand[] = [
     href: '/produse?search=topinstock',
   },
   {
-    name: 'Desigual',
-    category: 'Rucsacuri & Genți Urbane',
+    name: 'Splendor',
+    category: 'Biciclete & Vehicule Copii',
     productsCount: '25+ produse',
-    href: '/produse?category=genti-accesorii',
+    href: '/biciclete-pentru-copii/c?brand=Splendor',
   },
   {
     name: 'Berlinger Haus',
@@ -54,16 +60,16 @@ const BRANDS: Brand[] = [
     href: '/produse?category=tigai',
   },
   {
-    name: 'Splendor',
-    category: 'Biciclete & Vehicule Copii',
-    productsCount: '25+ produse',
-    href: '/biciclete-pentru-copii/c?brand=Splendor',
-  },
-  {
     name: 'Royalty Line',
     category: 'Cuțite & Ustensile Bucătărie',
     productsCount: '20+ produse',
     href: '/produse?category=bucatarie-menaj',
+  },
+  {
+    name: 'Desigual',
+    category: 'Rucsacuri & Genți Urbane',
+    productsCount: '25+ produse',
+    href: '/produse?category=genti-accesorii',
   },
 ];
 
@@ -91,7 +97,7 @@ export default function TopBrandsSection() {
       </div>
 
       {/* Brands Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
         {BRANDS.map((brand) => (
           <Link
             key={brand.name}
