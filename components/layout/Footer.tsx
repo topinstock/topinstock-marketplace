@@ -182,7 +182,7 @@ export default function Footer() {
           <div className="text-[11px] text-slate-500 flex items-center gap-1">
             <span>Made with precision by</span>
             <span className="text-slate-300 font-medium hover:text-[#29DCFA] transition-colors">
-              Răducanu Igor Daniel
+              Claudiu
             </span>
           </div>
         </div>
