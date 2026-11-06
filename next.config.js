@@ -47,6 +47,36 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/produs',
+        destination: '/produse',
+        permanent: true,
+      },
+      {
+        source: '/produs/:slug/pd/:code',
+        destination: '/:slug/pd/:code',
+        permanent: true,
+      },
+      {
+        source: '/produse/:slug/pd/:code',
+        destination: '/:slug/pd/:code',
+        permanent: true,
+      },
+      {
+        source: '/product',
+        destination: '/produse',
+        permanent: true,
+      },
+      {
+        source: '/product/:slug',
+        destination: '/produse/:slug',
+        permanent: true,
+      },
+      {
+        source: '/product/:slug/pd/:code',
+        destination: '/:slug/pd/:code',
+        permanent: true,
+      },
+      {
         source: '/brazi-craciun/c',
         destination: '/brazi-de-craciun/c',
         permanent: true,

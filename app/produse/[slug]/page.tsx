@@ -12,7 +12,8 @@ interface LegacyProductDetailPageProps {
 // /produse/[slug] -> /[slug]/pd/[code]/
 export default async function LegacyProductDetailPage({ params }: LegacyProductDetailPageProps) {
   const resolvedParams = await params;
-  const product = await getProductByCodeOrSlug(resolvedParams.slug);
+  const decodedSlug = decodeURIComponent(resolvedParams.slug).trim();
+  const product = await getProductByCodeOrSlug(decodedSlug);
 
   if (!product || !product.isPublished) {
     notFound();
