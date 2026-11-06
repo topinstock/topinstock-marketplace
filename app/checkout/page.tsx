@@ -286,7 +286,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-gray-50 py-8 pb-24 md:pb-8">
       <div className="container-app max-w-6xl">
         {/* ── Top Header Navigation ── */}
         <div className="flex items-center justify-between pb-6 border-b border-gray-200/80 mb-8">
@@ -334,9 +334,10 @@ export default function CheckoutPage() {
                       name="fullName"
                       value={formData.fullName}
                       onChange={handleChange}
+                      autoComplete="name"
                       placeholder="ex: Ion Popescu"
                       className={cn(
-                        'w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 outline-none transition-all',
+                        'w-full border rounded-xl px-4 py-3 text-sm text-gray-900 outline-none transition-all',
                         errors.fullName
                           ? 'border-red-400 bg-red-50/30 focus:border-red-500'
                           : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
@@ -357,9 +358,11 @@ export default function CheckoutPage() {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
+                        autoComplete="email"
+                        inputMode="email"
                         placeholder="ion.popescu@exemplu.ro"
                         className={cn(
-                          'w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 outline-none transition-all',
+                          'w-full border rounded-xl px-4 py-3 text-sm text-gray-900 outline-none transition-all',
                           errors.email
                             ? 'border-red-400 bg-red-50/30 focus:border-red-500'
                             : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
@@ -379,9 +382,11 @@ export default function CheckoutPage() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
+                        autoComplete="tel"
+                        inputMode="tel"
                         placeholder="07xxxxxxxx"
                         className={cn(
-                          'w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 outline-none transition-all',
+                          'w-full border rounded-xl px-4 py-3 text-sm text-gray-900 outline-none transition-all',
                           errors.phone
                             ? 'border-red-400 bg-red-50/30 focus:border-red-500'
                             : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
@@ -402,7 +407,7 @@ export default function CheckoutPage() {
                         name="county"
                         value={formData.county}
                         onChange={handleChange}
-                        className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 outline-none bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10"
+                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10"
                       >
                         {JUDETE.map((j) => (
                           <option key={j} value={j}>
@@ -421,9 +426,10 @@ export default function CheckoutPage() {
                         name="city"
                         value={formData.city}
                         onChange={handleChange}
+                        autoComplete="address-level2"
                         placeholder="ex: Sector 1, Cluj-Napoca..."
                         className={cn(
-                          'w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 outline-none transition-all',
+                          'w-full border rounded-xl px-4 py-3 text-sm text-gray-900 outline-none transition-all',
                           errors.city
                             ? 'border-red-400 bg-red-50/30 focus:border-red-500'
                             : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
@@ -444,9 +450,10 @@ export default function CheckoutPage() {
                       name="address"
                       value={formData.address}
                       onChange={handleChange}
+                      autoComplete="street-address"
                       placeholder="Stradă, număr, bloc, scară, apartament..."
                       className={cn(
-                        'w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 outline-none transition-all',
+                        'w-full border rounded-xl px-4 py-3 text-sm text-gray-900 outline-none transition-all',
                         errors.address
                           ? 'border-red-400 bg-red-50/30 focus:border-red-500'
                           : 'border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10'
@@ -705,6 +712,38 @@ export default function CheckoutPage() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* ── STICKY MOBILE CHECKOUT BAR (md:hidden) ── */}
+          <div
+            className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shadow-[0_-4px_25px_rgba(0,0,0,0.1)]"
+            style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom, 0px))' }}
+          >
+            <div className="flex flex-col min-w-0">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">Total Comandă</span>
+              <span className="text-lg font-black text-slate-900 leading-tight">
+                {calculatedGrandTotal.toFixed(2)} <span className="text-xs font-bold">LEI</span>
+              </span>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting || !isMinimumMet}
+              className={cn(
+                "flex-1 h-11 px-4 rounded-xl font-bold text-xs uppercase tracking-wide shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 transition-all",
+                isMinimumMet
+                  ? "bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-[0_3px_12px_rgba(249,115,22,0.35)]"
+                  : "bg-gray-200 text-gray-500 cursor-not-allowed shadow-none"
+              )}
+            >
+              {isSubmitting ? (
+                <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              ) : !isMinimumMet ? (
+                <span>Minim 50 LEI</span>
+              ) : (
+                <span>Plasează Comanda</span>
+              )}
+            </button>
           </div>
         </form>
       </div>

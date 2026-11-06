@@ -624,6 +624,98 @@ export default function ProductInfo({
           </div>
         </div>
       )}
+
+      {/* ── STICKY MOBILE BUY BAR (MOBILE EXCLUSIVE - md:hidden) ── */}
+      <aside
+        aria-label="Bară cumpărare rapidă mobil"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_25px_rgba(0,0,0,0.08)] px-3 py-2.5 flex items-center gap-2.5"
+        style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom, 0px))' }}
+      >
+        {/* Buton Favorite Rapid */}
+        <button
+          type="button"
+          onClick={() => {
+            toggleWishlist({
+              productId: product.id,
+              title: product.title,
+              slug: product.slug,
+              price: price,
+              originalPrice: originalPrice,
+              image: product.images[0] || '/images/product_laptop.jpg',
+              vendorId: product.vendorId || (product.vendor as any)?.id || '1',
+              vendorName: vendorName,
+              stock: product.stock,
+              rating: product.rating,
+            });
+          }}
+          aria-label={isWishlisted ? 'Elimină din favorite' : 'Salvează la favorite'}
+          className={cn(
+            'w-11 h-11 rounded-xl border flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0',
+            isWishlisted
+              ? 'border-rose-500 bg-rose-50 text-rose-500 shadow-xs'
+              : 'border-slate-200 text-slate-400 bg-slate-50 hover:text-rose-500 hover:border-slate-300'
+          )}
+        >
+          <Heart
+            size={18}
+            fill={isWishlisted ? 'currentColor' : 'none'}
+            strokeWidth={isWishlisted ? 0 : 2}
+          />
+        </button>
+
+        {/* Informații Preț & Disponibilitate */}
+        <div className="flex flex-col min-w-0 pr-1">
+          <div className="flex items-baseline gap-1">
+            <span className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-none">
+              {price % 1 === 0 ? price.toLocaleString('ro-RO') : price.toFixed(2)}
+            </span>
+            <span className="text-[11px] font-bold text-slate-700">LEI</span>
+          </div>
+          {originalPrice && originalPrice > price ? (
+            <span className="text-[10px] text-slate-400 line-through leading-tight">
+              {originalPrice % 1 === 0 ? originalPrice.toLocaleString('ro-RO') : originalPrice.toFixed(2)} LEI
+            </span>
+          ) : inStock ? (
+            <span className="text-[10.5px] font-bold text-emerald-600 flex items-center gap-1 leading-tight mt-0.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span> În stoc
+            </span>
+          ) : (
+            <span className="text-[10.5px] font-bold text-rose-500 leading-tight mt-0.5">
+              Stoc epuizat
+            </span>
+          )}
+        </div>
+
+        {/* Buton Principal: Adaugă în coș */}
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={!inStock || isAdding}
+          className={cn(
+            'flex-1 h-11 px-3 rounded-xl font-black text-xs tracking-tight shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 transition-all',
+            addedSuccess
+              ? 'bg-emerald-600 text-white'
+              : 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-[0_3px_12px_rgba(249,115,22,0.35)]',
+            !inStock && 'bg-slate-300 cursor-not-allowed opacity-80 shadow-none'
+          )}
+        >
+          {isAdding ? (
+            <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+          ) : addedSuccess ? (
+            <>
+              <Check size={16} className="shrink-0" />
+              <span className="truncate">Adăugat în coș!</span>
+            </>
+          ) : !inStock ? (
+            <span>Indisponibil</span>
+          ) : (
+            <>
+              <ShoppingCart size={16} className="shrink-0" />
+              <span className="truncate uppercase font-extrabold tracking-wide">Adaugă în coș</span>
+            </>
+          )}
+        </button>
+      </aside>
     </div>
   );
 }

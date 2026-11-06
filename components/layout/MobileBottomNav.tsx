@@ -19,6 +19,17 @@ export default function MobileBottomNav() {
   const isWishlist = pathname.startsWith('/favorite');
   const isAccount = pathname.startsWith('/cont');
 
+  // Nu afișăm bara generică de navigare pe Admin, Checkout sau pe Pagina de Produs (PDP).
+  // Pe PDP se afișează StickyProductBottomBar dedicat cumpărării directe (standard eMAG / Trendyol).
+  // În Checkout avem flux dedicat de finalizare fără distragere a atenției.
+  const isPDP = pathname.includes('/pd/') || pathname.startsWith('/produs/') || (pathname.startsWith('/produse/') && pathname !== '/produse');
+  const isAdmin = pathname.startsWith('/admin');
+  const isCheckout = pathname.startsWith('/checkout');
+
+  if (isAdmin || isPDP || isCheckout) {
+    return null;
+  }
+
   return (
     <nav
       aria-label="Navigare Mobilă"

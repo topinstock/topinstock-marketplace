@@ -52,6 +52,10 @@ function ProductCard({
   const originalPrice =
     product.originalPrice != null ? Number(product.originalPrice) : null;
   const stock = typeof product.stock === 'number' ? product.stock : 10;
+  const discountPercent =
+    originalPrice && originalPrice > price
+      ? Math.round(((originalPrice - price) / originalPrice) * 100)
+      : null;
 
 
   const rawImages = product.images;
@@ -165,14 +169,21 @@ function ProductCard({
           />
         </div>
 
-        {/* ── Floating Wishlist Heart Button (Top-Right) ── */}
+        {/* ── Top-Left Discount Badge ── */}
+        {discountPercent != null && discountPercent > 0 && (
+          <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-10 bg-gradient-to-r from-rose-600 to-rose-500 text-white text-[10px] sm:text-[11px] font-black px-1.5 py-0.5 rounded-lg shadow-sm">
+            -{discountPercent}%
+          </div>
+        )}
+
+        {/* ── Floating Wishlist Heart Button (Top-Right - Touch Friendly) ── */}
         <button
           type="button"
           onClick={handleWishlistToggle}
           aria-label={isWishlisted ? 'Elimină din favorite' : 'Adaugă la favorite'}
           className={cn(
-            'absolute top-2 sm:top-2.5 right-2 sm:right-2.5 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center',
-            'bg-white/90 backdrop-blur-md shadow-md border transition-all duration-200',
+            'absolute top-2 sm:top-2.5 right-2 sm:right-2.5 z-10 w-9 h-9 rounded-full flex items-center justify-center',
+            'bg-white/95 backdrop-blur-md shadow-md border transition-all duration-200',
             'hover:scale-110 hover:border-[#e11d48] hover:shadow-[0_4px_12px_rgba(225,29,72,0.2)] active:scale-90 group/heart',
             heartAnim && 'animate-heart-pop',
             isWishlisted
@@ -181,7 +192,7 @@ function ProductCard({
           )}
         >
           <Heart
-            size={15}
+            size={16}
             fill={isWishlisted ? 'currentColor' : 'none'}
             strokeWidth={isWishlisted ? 0 : 2}
             className={cn(
@@ -232,11 +243,16 @@ function ProductCard({
               </span>
             </div>
           ) : (
-            <div className="flex items-baseline gap-1.5">
+            <div className="flex items-baseline gap-1.5 flex-wrap">
               <span className="text-[17px] sm:text-[21px] font-black text-slate-900 tracking-tight leading-none whitespace-nowrap">
                 {price % 1 === 0 ? price.toLocaleString('ro-RO') : price.toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 <span className="text-xs sm:text-sm font-bold text-slate-500 ml-1">LEI</span>
               </span>
+              {originalPrice != null && originalPrice > price && (
+                <span className="text-[11px] sm:text-xs text-slate-400 line-through font-medium whitespace-nowrap">
+                  {originalPrice % 1 === 0 ? originalPrice.toLocaleString('ro-RO') : originalPrice.toFixed(2)} LEI
+                </span>
+              )}
             </div>
           )}
         </div>
