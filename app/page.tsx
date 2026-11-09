@@ -33,10 +33,12 @@ export default async function HomePage() {
       {/* 1. Hero Carousel + Campaign side-banners */}
       <HeroSection />
 
-      {/* 2. Trust signals & Advantages strip */}
-      <AdvantagesStrip />
+      {/* 2. Trust signals & Advantages strip (PĂSTRAT DOAR PE DESKTOP SUB BANNERE, NESCHIMBAT) */}
+      <div className="hidden md:block">
+        <AdvantagesStrip />
+      </div>
 
-      {/* 3. Category navigation showcase */}
+      {/* 3. Category navigation showcase (pe mobil ajunge direct sub bannere) */}
       <CategoryPills />
 
       {/* 4. Section 1: Magia Sărbătorilor: Instalații & Decoruri de Crăciun */}
@@ -54,7 +56,12 @@ export default async function HomePage() {
       {/* 8. Top Official Brands showcase */}
       <TopBrandsSection />
 
-      {/* 9. Vendor registration call-to-action banner */}
+      {/* 9. Trust signals & Advantages strip (DOAR PE MOBIL: mutat jos de tot conform cerinței) */}
+      <div className="block md:hidden mt-4">
+        <AdvantagesStrip />
+      </div>
+
+      {/* 10. Vendor registration call-to-action banner */}
       <VendorBanner />
     </main>
   );

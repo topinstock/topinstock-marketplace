@@ -12,7 +12,7 @@ import sitemapProducts from '@/lib/data/all_products_sitemap.json';
 
 export const revalidate = 86400;
 
-export const PRODUCTS_PER_SITEMAP = 5000;
+const PRODUCTS_PER_SITEMAP = 5000;
 
 export async function GET() {
   const baseUrl = SEO_CONFIG.baseUrl;

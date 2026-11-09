@@ -16,9 +16,10 @@ export default async function LegacyProductSingleDetailPage({ params }: LegacyPr
   const product = await getProductByCodeOrSlug(decodedSlug);
 
   if (!product || !product.isPublished) {
-    notFound();
+    permanentRedirect('/produse');
   }
 
   // Redirecționare 308 (permanentă) conform standardelor eMAG & Googlebot
   permanentRedirect(SEOManager.buildProductUrl(product));
 }
+

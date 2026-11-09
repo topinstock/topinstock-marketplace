@@ -671,11 +671,7 @@ export default function ProductInfo({
             </span>
             <span className="text-[11px] font-bold text-slate-700">LEI</span>
           </div>
-          {originalPrice && originalPrice > price ? (
-            <span className="text-[10px] text-slate-400 line-through leading-tight">
-              {originalPrice % 1 === 0 ? originalPrice.toLocaleString('ro-RO') : originalPrice.toFixed(2)} LEI
-            </span>
-          ) : inStock ? (
+          {inStock ? (
             <span className="text-[10.5px] font-bold text-emerald-600 flex items-center gap-1 leading-tight mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span> În stoc
             </span>

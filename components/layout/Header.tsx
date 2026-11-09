@@ -131,6 +131,7 @@ export default function Header() {
           {/* Contul meu */}
           <Link
             href="/cont"
+            rel="nofollow"
             className="flex flex-col items-center gap-0.5 text-white/90
                        px-2.5 md:px-3.5 py-1.5 rounded-lg transition-all duration-150
                        hover:bg-white/10 hover:text-white group relative"
@@ -150,6 +151,7 @@ export default function Header() {
           {/* Favorite (cu counter badge) */}
           <Link
             href="/favorite"
+            rel="nofollow"
             className="flex flex-col items-center gap-0.5 text-white/90
                        px-2.5 md:px-3.5 py-1.5 rounded-lg transition-all duration-150
                        hover:bg-white/10 hover:text-white relative"

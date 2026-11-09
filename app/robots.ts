@@ -73,7 +73,6 @@ export default function robots(): MetadataRoute.Robots {
           '/*?*sizes=',
           '/*?*inStock=',
           '/*?*onSale=',
-          '/*?*page=',
           '/*?*search=',
           '/*?*q=',
           '/*?*filter=',

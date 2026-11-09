@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import {
   getProductByCodeOrSlug,
   getRelatedProducts,
@@ -40,7 +40,7 @@ export default async function EmagProductDetailPage({ params }: EmagProductDetai
   const product = await getProductByCodeOrSlug(resolvedParams.code, resolvedParams.slug);
 
   if (!product || !product.isPublished) {
-    notFound();
+    permanentRedirect('/produse');
   }
 
   // Fetch related products from the same category

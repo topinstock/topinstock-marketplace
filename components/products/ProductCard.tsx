@@ -52,10 +52,6 @@ function ProductCard({
   const originalPrice =
     product.originalPrice != null ? Number(product.originalPrice) : null;
   const stock = typeof product.stock === 'number' ? product.stock : 10;
-  const discountPercent =
-    originalPrice && originalPrice > price
-      ? Math.round(((originalPrice - price) / originalPrice) * 100)
-      : null;
 
 
   const rawImages = product.images;
@@ -169,12 +165,6 @@ function ProductCard({
           />
         </div>
 
-        {/* ── Top-Left Discount Badge ── */}
-        {discountPercent != null && discountPercent > 0 && (
-          <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-10 bg-gradient-to-r from-rose-600 to-rose-500 text-white text-[10px] sm:text-[11px] font-black px-1.5 py-0.5 rounded-lg shadow-sm">
-            -{discountPercent}%
-          </div>
-        )}
 
         {/* ── Floating Wishlist Heart Button (Top-Right - Touch Friendly) ── */}
         <button
@@ -243,16 +233,11 @@ function ProductCard({
               </span>
             </div>
           ) : (
-            <div className="flex items-baseline gap-1.5 flex-wrap">
+            <div className="flex items-baseline gap-1">
               <span className="text-[17px] sm:text-[21px] font-black text-slate-900 tracking-tight leading-none whitespace-nowrap">
                 {price % 1 === 0 ? price.toLocaleString('ro-RO') : price.toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                <span className="text-xs sm:text-sm font-bold text-slate-500 ml-1">LEI</span>
               </span>
-              {originalPrice != null && originalPrice > price && (
-                <span className="text-[11px] sm:text-xs text-slate-400 line-through font-medium whitespace-nowrap">
-                  {originalPrice % 1 === 0 ? originalPrice.toLocaleString('ro-RO') : originalPrice.toFixed(2)} LEI
-                </span>
-              )}
+              <span className="text-xs sm:text-sm font-bold text-slate-500 ml-0.5">LEI</span>
             </div>
           )}
         </div>

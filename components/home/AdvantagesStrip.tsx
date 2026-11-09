@@ -27,9 +27,9 @@ const ADVANTAGES = [
   },
 ];
 
-export default function AdvantagesStrip() {
+export default function AdvantagesStrip({ className = '' }: { className?: string }) {
   return (
-    <section className="container-app py-4 my-2">
+    <section className={`container-app py-4 my-2 ${className}`}>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {ADVANTAGES.map((adv, index) => {
           const Icon = adv.icon;

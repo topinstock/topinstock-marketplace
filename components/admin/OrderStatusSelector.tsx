@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 interface OrderStatusSelectorProps {
   orderId: string;
   initialStatus: string;
+  size?: 'sm' | 'md' | 'lg';
 }
 
 const STATUS_CONFIG: Record<
@@ -16,31 +17,31 @@ const STATUS_CONFIG: Record<
 > = {
   PENDING: {
     label: 'În așteptare',
-    bg: 'bg-amber-100 text-amber-800 border-amber-200',
+    bg: 'bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-200/80',
     text: 'text-amber-800',
     icon: Clock,
   },
   PROCESSING: {
     label: 'În procesare',
-    bg: 'bg-blue-100 text-blue-800 border-blue-200',
+    bg: 'bg-blue-100 text-blue-900 border-blue-300 hover:bg-blue-200/80',
     text: 'text-blue-800',
     icon: Truck,
   },
   DELIVERED: {
     label: 'Livrat',
-    bg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    bg: 'bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200/80',
     text: 'text-emerald-800',
     icon: CheckCircle,
   },
   COMPLETED: {
     label: 'Finalizat',
-    bg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    bg: 'bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200/80',
     text: 'text-emerald-800',
     icon: CheckCircle,
   },
   CANCELLED: {
     label: 'Anulat',
-    bg: 'bg-red-100 text-red-800 border-red-200',
+    bg: 'bg-red-100 text-red-900 border-red-300 hover:bg-red-200/80',
     text: 'text-red-800',
     icon: XCircle,
   },
@@ -49,6 +50,7 @@ const STATUS_CONFIG: Record<
 export default function OrderStatusSelector({
   orderId,
   initialStatus,
+  size = 'md',
 }: OrderStatusSelectorProps) {
   const router = useRouter();
   const [status, setStatus] = useState(initialStatus);
@@ -84,6 +86,14 @@ export default function OrderStatusSelector({
     }
   }
 
+  const sizeClasses = {
+    sm: 'text-[11px] px-2.5 py-1 rounded-full gap-1.5',
+    md: 'text-xs sm:text-sm px-3.5 py-2 rounded-xl gap-2',
+    lg: 'text-sm sm:text-base px-5 py-3 rounded-2xl gap-2.5 font-black',
+  }[size];
+
+  const iconSize = size === 'lg' ? 18 : size === 'md' ? 14 : 12;
+
   return (
     <div className="relative inline-block text-left">
       <button
@@ -91,18 +101,19 @@ export default function OrderStatusSelector({
         disabled={loading}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border transition-all cursor-pointer shadow-xs hover:opacity-90 active:scale-95',
+          'inline-flex items-center font-black border transition-all cursor-pointer shadow-xs active:scale-95',
+          sizeClasses,
           current.bg
         )}
-        title="Apasă pentru a schimba statusul"
+        title="Apasă pentru a schimba statusul comenzii"
       >
         {loading ? (
-          <Loader2 size={12} className="animate-spin" />
+          <Loader2 size={iconSize} className="animate-spin" />
         ) : (
-          <CurrentIcon size={12} />
+          <CurrentIcon size={iconSize} />
         )}
         <span>{current.label}</span>
-        <ChevronDown size={11} className="opacity-60 ml-0.5" />
+        <ChevronDown size={iconSize - 2} className="opacity-70 ml-1" />
       </button>
 
       {isOpen && (
@@ -111,9 +122,9 @@ export default function OrderStatusSelector({
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
-          <div className="absolute right-0 mt-1.5 w-44 rounded-2xl bg-white shadow-xl border border-gray-100 py-1.5 z-50 text-xs">
-            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-400">
-              Modifică Status:
+          <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white shadow-2xl border border-gray-200 py-2 z-50 text-sm animate-in fade-in zoom-in-95">
+            <div className="px-3.5 py-1.5 text-[11px] font-black uppercase tracking-wider text-gray-400">
+              Schimbă Status Comandă:
             </div>
             {Object.entries(STATUS_CONFIG)
               .filter(([key]) => key !== 'COMPLETED')
@@ -126,13 +137,13 @@ export default function OrderStatusSelector({
                     type="button"
                     onClick={() => handleStatusChange(key)}
                     className={cn(
-                      'w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-gray-50 transition-colors',
-                      isSelected ? 'font-bold bg-gray-50/80 text-gray-900' : 'text-gray-600'
+                      'w-full flex items-center gap-2.5 px-4 py-2.5 text-left hover:bg-gray-100 transition-colors cursor-pointer text-xs sm:text-sm',
+                      isSelected ? 'font-black bg-blue-50/70 text-blue-900' : 'text-gray-700 font-bold'
                     )}
                   >
-                    <Icon size={14} className={config.text} />
+                    <Icon size={16} className={config.text} />
                     <span>{config.label}</span>
-                    {isSelected && <span className="ml-auto text-[10px] text-gray-400">✓</span>}
+                    {isSelected && <span className="ml-auto text-xs text-blue-600 font-black">✓</span>}
                   </button>
                 );
               })}

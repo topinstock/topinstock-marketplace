@@ -86,6 +86,7 @@ export default function MobileBottomNav() {
         {/* 4. Favorite */}
         <Link
           href="/favorite"
+          rel="nofollow"
           className={cn(
             'flex flex-col items-center justify-center gap-0.5 py-1 transition-colors relative',
             isWishlist ? 'text-[#F5436A]' : 'text-slate-500 hover:text-slate-900'
@@ -112,6 +113,7 @@ export default function MobileBottomNav() {
         {/* 5. Contul Meu */}
         <Link
           href="/cont"
+          rel="nofollow"
           className={cn(
             'flex flex-col items-center justify-center gap-0.5 py-1 transition-colors relative',
             isAccount ? 'text-[#008fa8]' : 'text-slate-500 hover:text-slate-900'

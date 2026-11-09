@@ -11,7 +11,7 @@ import sitemapProducts from '@/lib/data/all_products_sitemap.json';
 
 export const revalidate = 86400; // Cache on Edge CDN for 24 hours
 
-export const PRODUCTS_PER_SITEMAP = 5000;
+const PRODUCTS_PER_SITEMAP = 5000;
 
 export async function GET(request: NextRequest) {
   const baseUrl = SEO_CONFIG.baseUrl;

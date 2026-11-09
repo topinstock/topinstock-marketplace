@@ -85,10 +85,10 @@ export default function Footer() {
             links={[
               { label: 'Despre TOPinStock', href: '/despre' },
               { label: 'Toate Produsele', href: '/produse' },
-              { label: 'Produse Populare', href: '/produse?sort=popular' },
               { label: 'Bucătărie & Menaj', href: '/bucatarie-menaj/c' },
               { label: 'Electrocasnice', href: '/electrocasnice/c' },
               { label: 'Jucării & Copii', href: '/copii-jucarii/c' },
+              { label: 'Casă & Decorațiuni', href: '/casa-decoratiuni/c' },
             ]}
           />
 
@@ -101,7 +101,7 @@ export default function Footer() {
               { label: 'Politica de Livrare & Curierat', href: '/ajutor/livrare' },
               { label: 'Politica de Retur (30 zile)', href: '/ajutor/returnuri' },
               { label: 'Metode de Plată & Ramburs', href: '/ajutor/plata' },
-              { label: 'Urmărire Comandă', href: '/cont' },
+              { label: 'Urmărire Comandă', href: '/cont', rel: 'nofollow' },
             ]}
           />
 
@@ -113,13 +113,14 @@ export default function Footer() {
             <div className="flex flex-col gap-1.5 mb-6">
               {[
                 { label: 'Vinde pe TOPinStock Marketplace', href: '/vanzator' },
-                { label: 'Autentificare Panou Vânzător', href: '/vanzator/login' },
+                { label: 'Autentificare Panou Vânzător', href: '/vanzator/login', rel: 'nofollow' },
                 { label: 'Ghid Comercial & Comisioane', href: '/vanzator' },
-                { label: 'Termeni Parteneri Marketplace', href: '/vanzator' },
+                { label: 'Termeni & Condiții', href: '/termeni' },
               ].map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
+                  rel={link.rel}
                   className="text-xs text-slate-400 py-0.5 hover:text-[#29DCFA] transition-colors"
                 >
                   {link.label}
@@ -196,7 +197,7 @@ function FooterCol({
   links,
 }: {
   title: string;
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; rel?: string }[];
 }) {
   return (
     <div>
@@ -208,6 +209,7 @@ function FooterCol({
           <Link
             key={link.label}
             href={link.href}
+            rel={link.rel}
             className="text-xs text-slate-400 py-0.5 transition-colors duration-150 hover:text-[#29DCFA]"
           >
             {link.label}
