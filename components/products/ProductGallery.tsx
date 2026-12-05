@@ -22,6 +22,9 @@ export default function ProductGallery({
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 });
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
+
+  const getSafeImg = (url: string) => (failedUrls[url] ? '/images/product_laptop.jpg' : url);
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
@@ -76,12 +79,13 @@ export default function ProductGallery({
               )}
             >
               <Image
-                src={img}
+                src={getSafeImg(img)}
                 alt={`${title} - Imagine ${idx + 1}`}
                 fill
                 loading="lazy"
                 sizes="80px"
                 className="object-contain object-center"
+                onError={() => setFailedUrls((prev) => ({ ...prev, [img]: true }))}
               />
             </button>
           ))}
@@ -101,13 +105,16 @@ export default function ProductGallery({
           {/* Main Image (LCP Element - eMAG Standard) */}
           <div className="relative w-full h-full flex items-center justify-center">
             <Image
-              src={displayImages[selectedIndex]}
+              src={getSafeImg(displayImages[selectedIndex])}
               alt={`${title} - Imagine ${selectedIndex + 1}`}
               fill
               priority
               loading="eager"
               fetchPriority="high"
               sizes="(max-width: 768px) 100vw, 50vw"
+              onError={() =>
+                setFailedUrls((prev) => ({ ...prev, [displayImages[selectedIndex]]: true }))
+              }
               className={cn(
                 'object-contain object-center transition-transform duration-300 ease-out',
                 isZoomed ? 'scale-150 origin-center' : 'scale-100'

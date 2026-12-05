@@ -102,6 +102,16 @@ const CATEGORY_SINGULAR_MAP: Record<string, string> = {
   'lampi-solare': 'Lampă solară LED',
   'brazi-craciun': 'Brad artificial de Crăciun',
   'accesorii-bucatarie': 'Accesoriu bucătărie',
+  // ── ALCAR & Auto Roți / Anvelope ───────────────
+  'alcar': 'Jantă și roată auto ALCAR',
+  'jante-alcar': 'Jantă auto ALCAR',
+  'anvelope-alcar': 'Anvelopă auto ALCAR',
+  'roti-complete-alcar': 'Roată completă auto ALCAR',
+  'senzori-tpms-alcar': 'Senzor presiune TPMS ALCAR',
+  'roti-auto': 'Jantă și roată auto',
+  'anvelope': 'Anvelopă auto',
+  'articole-auto': 'Accesoriu și piesă auto',
+  'accesorii-auto': 'Accesoriu auto',
 };
 
 // Dicționar de nume de categorii oficiale în română
@@ -196,6 +206,16 @@ export const CATEGORY_DISPLAY_NAMES: Record<string, string> = {
   'lampi-solare': 'Lămpi Solare LED',
   'brazi-craciun': 'Brazi de Crăciun',
   'accesorii-bucatarie': 'Accesorii Bucătărie',
+  // ── ALCAR & Auto Roți / Anvelope ───────────────
+  'alcar': 'ALCAR — Jante, Anvelope & Roți Auto',
+  'jante-alcar': 'Jante Auto Aliaj & Oțel ALCAR',
+  'anvelope-alcar': 'Anvelope Auto Iarnă, Vară & All-Season ALCAR',
+  'roti-complete-alcar': 'Roți Complete Auto ALCAR (Jantă + Anvelopă)',
+  'senzori-tpms-alcar': 'Senzori Presiune Roți TPMS & Accesorii ALCAR',
+  'roti-auto': 'Roți, Jante Auto & Accesorii Montaj',
+  'anvelope': 'Anvelope Auto',
+  'articole-auto': 'Auto, Moto & Roți pentru Mașină',
+  'accesorii-auto': 'Accesorii Auto & Senzori TPMS',
 };
 
 // Mapare ierarhică Subcategorie -> Categorie Părinte (stil eMAG)
@@ -215,6 +235,14 @@ export const CATEGORY_PARENT_MAP: Record<string, { name: string; slug: string }>
   'lampi-solare': { name: 'Iluminat Solar & Panouri', slug: 'solare' },
   'brazi-craciun': { name: 'Articole & Decorațiuni Crăciun', slug: 'craciun' },
   'accesorii-bucatarie': { name: 'Casă, Menaj & Bricolaj', slug: 'casa-si-bricolaj' },
+  // ── ALCAR & Auto Roți / Anvelope ───────────────
+  'alcar': { name: 'Auto, Moto & Roți pentru Mașină', slug: 'articole-auto' },
+  'jante-alcar': { name: 'ALCAR — Jante, Anvelope & Roți Auto', slug: 'alcar' },
+  'anvelope-alcar': { name: 'ALCAR — Jante, Anvelope & Roți Auto', slug: 'alcar' },
+  'roti-complete-alcar': { name: 'ALCAR — Jante, Anvelope & Roți Auto', slug: 'alcar' },
+  'senzori-tpms-alcar': { name: 'ALCAR — Jante, Anvelope & Roți Auto', slug: 'alcar' },
+  'roti-auto': { name: 'Auto, Moto & Roți pentru Mașină', slug: 'articole-auto' },
+  'anvelope': { name: 'Auto, Moto & Roți pentru Mașină', slug: 'articole-auto' },
   // ── Materiale Electrice En-Gross ───────────────
   'cabluri-conductori-engross': { name: 'Materiale Electrice (En-Gross)', slug: 'materiale-electrice-engross' },
   'tablouri-sigurante-engross': { name: 'Materiale Electrice (En-Gross)', slug: 'materiale-electrice-engross' },
@@ -378,6 +406,11 @@ export class SEOManager {
 
     // Listă de branduri cunoscute
     const KNOWN_BRANDS = [
+      'ALCAR STAHLRAD', 'ALCAR', 'DEZENT', 'DOTZ 4x4', 'DOTZ', 'AEZ',
+      'NEXEN', 'Sailun', 'ROADX', 'Kumho', 'Lassa', 'GT RADIAL', 'Falken', 'Westlake',
+      'Ceat', 'GOODRIDE', 'TRIANGLE', 'GITI', 'Dunlop', 'Lanvigator', 'MICHELIN',
+      'Bridgestone', 'Jinyu', 'Nokian', 'Double Star', 'Doublestar', 'Yokohama',
+      'Continental', 'Pirelli', 'Sentury', 'Sumitomo',
       'Apple', 'Samsung', 'Xiaomi', 'Huawei', 'Asus', 'Lenovo', 'HP', 'Dell',
       'Sony', 'Philips', 'Bosch', 'Tefal', 'Grünberg', 'Victronic', 'Bohmann', 'TOPinStock', 'Berlinger Haus',
       'Nike', 'Adidas', 'Puma', 'Zara', 'Mango', 'Trendyol', 'Urban Fashion'
@@ -567,6 +600,28 @@ export class SEOManager {
       trendyol: 'Trendyol',
       topinstock: 'TOPinStock',
       'urban-fashion': 'Urban Fashion',
+      alcar: 'ALCAR',
+      'alcar-stahlrad': 'ALCAR Stahlrad',
+      dezent: 'DEZENT',
+      dotz: 'DOTZ',
+      'dotz-4x4': 'DOTZ 4x4',
+      aez: 'AEZ',
+      nexen: 'NEXEN',
+      sailun: 'Sailun',
+      roadx: 'ROADX',
+      kumho: 'Kumho',
+      lassa: 'Lassa',
+      'gt-radial': 'GT RADIAL',
+      falken: 'Falken',
+      westlake: 'Westlake',
+      goodride: 'GOODRIDE',
+      michelin: 'MICHELIN',
+      dunlop: 'Dunlop',
+      bridgestone: 'Bridgestone',
+      continental: 'Continental',
+      pirelli: 'Pirelli',
+      doublestar: 'DOUBLESTAR',
+      'double-star': 'Double Star',
     };
     if (KNOWN_MAP[clean]) return KNOWN_MAP[clean];
     return clean
@@ -1637,6 +1692,14 @@ export class SEOManager {
       'rochii-femei': ['zara', 'mango', 'trendyol'],
       'smart-gadgets': ['apple', 'samsung'],
       smartwatch: ['apple', 'samsung'],
+      alcar: ['dezent', 'aez', 'dotz', 'alcar-stahlrad', 'alcar'],
+      'jante-alcar': ['dezent', 'aez', 'dotz', 'alcar-stahlrad', 'alcar'],
+      'anvelope-alcar': ['nexen', 'sailun', 'roadx', 'kumho', 'lassa', 'falken'],
+      'roti-complete-alcar': ['alcar', 'dezent', 'dotz', 'aez'],
+      'senzori-tpms-alcar': ['alcar'],
+      'roti-auto': ['dezent', 'aez', 'dotz', 'alcar-stahlrad', 'alcar'],
+      anvelope: ['nexen', 'sailun', 'lassa', 'michelin', 'continental'],
+      'articole-auto': ['dezent', 'aez', 'dotz', 'alcar', 'nexen'],
     };
 
     const targetBrands = CATEGORY_BRAND_MAP[cleanSlug] || ['bohmann', 'topinstock', 'oliver-voltz', 'grunberg', 'spin'];
@@ -1693,6 +1756,26 @@ export class SEOManager {
         { slug: 'memorie-interna-256-gb', name: '256 GB' },
         { slug: 'memorie-interna-128-gb', name: '128 GB' },
         { slug: 'memorie-interna-512-gb', name: '512 GB' },
+      ],
+      alcar: [
+        { slug: 'jante-aliaj', name: 'Jante Aliaj' },
+        { slug: 'jante-otel', name: 'Jante Oțel / Tablă' },
+        { slug: 'anvelope-iarna', name: 'Anvelope Iarnă' },
+        { slug: '4x100', name: 'Prindere 4x100' },
+        { slug: '5x112', name: 'Prindere 5x112' },
+      ],
+      'jante-alcar': [
+        { slug: '15', name: 'R15 (15 inch)' },
+        { slug: '16', name: 'R16 (16 inch)' },
+        { slug: '17', name: 'R17 (17 inch)' },
+        { slug: '5x112', name: '5x112 (VW/Audi/Mercedes)' },
+        { slug: '4x100', name: '4x100 (Dacia/Renault)' },
+      ],
+      'anvelope-alcar': [
+        { slug: 'iarna', name: 'Anvelope Iarnă' },
+        { slug: 'vara', name: 'Anvelope Vară' },
+        { slug: 'all-season', name: 'All-Season' },
+        { slug: '205-55r16', name: '205/55 R16' },
       ],
     };
 
@@ -1751,6 +1834,43 @@ export class SEOManager {
       : 'Oliver Voltz, Bohmann, TOPinStock, Grünberg, SPIN, Rosberg, Zephyr';
 
     const isEngross = cleanSlug.includes('engross');
+    const isAutoWheels =
+      cleanSlug.includes('alcar') ||
+      cleanSlug.includes('roti') ||
+      cleanSlug.includes('jante') ||
+      cleanSlug.includes('anvelope') ||
+      cleanSlug === 'articole-auto';
+
+    if (isAutoWheels) {
+      const autoBrands =
+        options.brands && options.brands.length > 0
+          ? options.brands.slice(0, 6).join(', ')
+          : 'ALCAR Stahlrad, DEZENT, DOTZ, AEZ, NEXEN, Sailun, Lassa, Michelin';
+
+      return {
+        h2: `Ghid complet: Cum alegi jante, anvelope și roți pentru mașină din categoria ${categoryName}?`,
+        intro: `Cauți roți pentru mașină, jante din aliaj sau oțel, anvelope de iarnă/vară/all-season sau senzori de presiune TPMS? În categoria ${categoryName} de pe ${SEO_CONFIG.marketplaceName} găsești peste ${count} de produse omologate TÜV, ECE și RAR din catalogul oficial ALCAR, potrivite pentru Dacia, Renault, Volkswagen, Skoda, BMW, Audi, Mercedes-Benz, Ford, Toyota și multe alte mărci auto.`,
+        sections: [
+          {
+            h3: `1. Specificații tehnice esențiale: Diametru (R14–R22), PCD, Lățime (J) și ET`,
+            body: `Pentru o potrivire exactă pe autoturismul tău, verifică diametrul jantei (14", 15", 16", 17", 18", 19", 20"), distanța dintre prezoane PCD (ex. 4x100 pentru Dacia Logan/Sandero/Renault, 5x112 pentru VW/Audi/Skoda/Mercedes, 5x120 pentru BMW, 5x108 pentru Ford/Volvo), offset-ul ET și diametrul butucului central (CB). Jantele din aliaj DEZENT, DOTZ și AEZ oferă greutate redusă și finisaje rezistente la coroziune (vopsire SRC), în timp ce jantele din oțel ALCAR Stahlrad sunt fabricate la standarde OE pentru rezistență maximă iarna.`,
+          },
+          {
+            h3: `2. Anvelope auto și roți complete echilibrate pentru orice sezon`,
+            body: `Alege anvelope adaptate sezonului și dimensiunilor din cartea mașinii (ex. 185/65 R15, 195/65 R15, 205/55 R16, 215/65 R16 Duster, 225/45 R17) sau optează pentru roți complete (jantă + anvelopă montate și echilibrate) pentru schimb rapid de sezon și economie la vulcanizare.`,
+          },
+          {
+            h3: `3. Mărci de top și omologare europeană pe ${SEO_CONFIG.marketplaceName}`,
+            body: `Oferta acoperă branduri recunoscute internațional precum ${autoBrands}, inclusiv senzori de presiune roți TPMS pre-programați sau universali compatibili cu sistemele moderne de siguranță auto.`,
+          },
+          {
+            h3: `4. Prețuri competitive, livrare rapidă și garanție completă`,
+            body: `Prețurile pentru ${categoryName} pornesc de la ${minPriceFormatted} Lei și ajung până la ${maxPriceFormatted} Lei. Beneficiezi de livrare rapidă prin curier direct la ușă sau la service-ul tău, factură fiscală cu TVA inclus, garanție 24 luni și retur simplu în 30 de zile.`,
+          },
+        ],
+        parentName,
+      };
+    }
 
     return {
       h2: `Ghid de cumpărături: Cum alegi cel mai bun produs din categoria ${categoryName}?`,

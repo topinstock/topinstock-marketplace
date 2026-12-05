@@ -465,6 +465,13 @@ export async function getCategorySubtreeIds(slugs: string[]): Promise<string[]> 
     const result = new Set<string>();
     const queue: string[] = [];
 
+    const EXTRA_CROSS_CATEGORY_SLUGS: Record<string, string[]> = {
+      'roti-auto': ['jante-alcar', 'roti-complete-alcar'],
+      anvelope: ['anvelope-alcar'],
+      'accesorii-auto': ['senzori-tpms-alcar'],
+      'vehicule-si-accesorii': ['jante-alcar', 'roti-complete-alcar'],
+    };
+
     for (const s of slugs) {
       if (!s) continue;
       const lower = s.toLowerCase();
@@ -472,6 +479,16 @@ export async function getCategorySubtreeIds(slugs: string[]): Promise<string[]> 
       if (node) {
         result.add(node.id);
         queue.push(node.id);
+      }
+      const extraSlugs = EXTRA_CROSS_CATEGORY_SLUGS[lower];
+      if (extraSlugs) {
+        for (const extra of extraSlugs) {
+          const extraNode = graph.slugMap.get(extra);
+          if (extraNode && !result.has(extraNode.id)) {
+            result.add(extraNode.id);
+            queue.push(extraNode.id);
+          }
+        }
       }
     }
 

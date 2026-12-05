@@ -378,17 +378,28 @@ export const EMAG_CATALOG: EmagCategory[] = [
     slug: 'articole-auto',
     href: '/articole-auto/c',
     icon: Car,
-    productCount: '450+ produse',
-    topBrands: ['TOPinStock Auto', 'TOPinStock Tehnic'],
+    productCount: '6.300+ produse',
+    topBrands: ['ALCAR', 'DEZENT', 'DOTZ', 'AEZ', 'TOPinStock Auto'],
     groups: [
+      {
+        title: 'ALCAR — Roți, Jante & Anvelope',
+        href: '/alcar/c',
+        items: [
+          { name: 'Toate Produsele ALCAR', href: '/alcar/c', badge: '5.900+ PRODUSE' },
+          { name: 'Jante Auto Aliaj & Oțel (DEZENT, DOTZ, AEZ)', href: '/jante-alcar/c', badge: 'TOP' },
+          { name: 'Anvelope Auto Iarnă, Vară & All-Season', href: '/anvelope-alcar/c' },
+          { name: 'Roți Complete (Jantă + Anvelopă)', href: '/roti-complete-alcar/c' },
+          { name: 'Senzori Presiune Roți TPMS', href: '/senzori-tpms-alcar/c' },
+        ],
+      },
       {
         title: 'Accesorii Auto',
         href: '/articole-auto/c',
         items: [
-          { name: 'Toate Articolele Auto', href: '/articole-auto/c', badge: '360+ PRODUSE' },
+          { name: 'Toate Articolele Auto', href: '/articole-auto/c', badge: '6.300+ PRODUSE' },
           { name: 'Accesorii Interior & Confort', href: '/accesorii-auto/c', badge: '130+ ARTICOLE' },
           { name: 'Electrice & Becuri Auto', href: '/electrice-auto/c' },
-          { name: 'Roți, Pompe & Compresoare', href: '/roti-auto/c' },
+          { name: 'Roți, Jante, Pompe & Compresoare', href: '/roti-auto/c' },
         ],
       },
       {

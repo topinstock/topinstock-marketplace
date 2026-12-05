@@ -12,6 +12,12 @@ interface Brand {
 
 const BRANDS: Brand[] = [
   {
+    name: 'ALCAR Roți & Jante',
+    category: 'Jante Aliaj, Oțel & Anvelope Auto',
+    productsCount: '5.900+ produse',
+    href: '/alcar/c',
+  },
+  {
     name: 'Veinira',
     category: 'Vopsele & Șampoane Colorante',
     productsCount: '8 produse oficiale',

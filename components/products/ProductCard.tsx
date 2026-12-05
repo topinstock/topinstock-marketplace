@@ -42,6 +42,7 @@ function ProductCard({
   const [isAdding, setIsAdding] = useState(false);
   const [added, setAdded] = useState(false);
   const [heartAnim, setHeartAnim] = useState(false);
+  const [imgErrorId, setImgErrorId] = useState<string | null>(null);
   const addItem = useCartStore((s) => s.addItem);
 
   // Normalize product properties
@@ -55,12 +56,25 @@ function ProductCard({
 
 
   const rawImages = product.images;
-  const imageUrl =
-    Array.isArray(rawImages) && rawImages.length > 0 && rawImages[0]
-      ? rawImages[0]
-      : typeof rawImages === 'string'
-      ? rawImages
+  let parsedImages: string[] = [];
+  if (Array.isArray(rawImages)) {
+    parsedImages = rawImages;
+  } else if (typeof rawImages === 'string') {
+    const trimmed = rawImages.trim();
+    if (trimmed.startsWith('[')) {
+      try {
+        const arr = JSON.parse(trimmed);
+        if (Array.isArray(arr)) parsedImages = arr;
+      } catch {}
+    } else if (trimmed) {
+      parsedImages = [trimmed];
+    }
+  }
+  const initialImageUrl =
+    parsedImages.length > 0 && parsedImages[0]
+      ? parsedImages[0]
       : '/images/product_laptop.jpg';
+  const imageUrl = imgErrorId === id ? '/images/product_laptop.jpg' : initialImageUrl;
 
   const vendorName =
     product.vendor?.storeName ||
@@ -162,6 +176,7 @@ function ProductCard({
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'low'}
             className="object-contain object-center"
+            onError={() => setImgErrorId(id)}
           />
         </div>
 
