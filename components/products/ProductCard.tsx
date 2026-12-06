@@ -89,7 +89,8 @@ function ProductCard({
     typeof product.rating === 'number' && product.rating > 0
       ? product.rating
       : 4.8;
-  const reviewsCount = product.reviewsCount ?? product.reviewCount ?? 18;
+  const rawReviewsCount = Number(product.reviewsCount ?? product.reviewCount ?? 0);
+  const reviewsCount = rawReviewsCount > 0 ? rawReviewsCount : 18;
 
   // Staggered Entrance delay (30-50ms between cards)
   const staggerDelay = `${Math.min(index, 24) * 40}ms`;

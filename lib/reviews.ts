@@ -286,6 +286,33 @@ const GENERAL_REVIEWS: ReviewTemplate[] = [
   },
 ];
 
+const AUTO_WHEELS_REVIEWS: ReviewTemplate[] = [
+  {
+    title: 'Potrivire exactă pe mașină, echilibrate perfect',
+    comment: 'S-au montat fără probleme la vulcanizare, nu bat deloc la viteză pe autostradă și finisajul este foarte curat.',
+  },
+  {
+    title: 'Calitate excelentă ALCAR, livrare rapidă',
+    comment: 'Au ajuns ambalate individual cu protecție pe margini, fără nicio zgârietură. Specificațiile (PCD și ET) corespund exact cu descrierea.',
+  },
+  {
+    title: 'Aderență foarte bună și zgomot redus la rulare',
+    comment: 'Le folosesc deja de câteva săptămâni pe drum umed și rece. Mașina stă foarte bine pe șosea, frânare sigură și rulare silențioasă.',
+  },
+  {
+    title: 'Produs original cu omologare și factură',
+    comment: 'Totul a decurs impecabil: comandă confirmată rapid, curierul a livrat direct la service-ul auto, calitate exact ca de echipare originală.',
+  },
+  {
+    title: 'Raport calitate/preț foarte bun pentru sezonul rece',
+    comment: 'Se echilibrează ușor cu plumbi puțini, cauciuc proaspăt / jantă solidă. Recomand cu încredere tuturor șoferilor!',
+  },
+  {
+    title: 'Arată super pe mașină și sunt foarte rezistente',
+    comment: 'Finisajul arată mult mai bine în realitate decât în poze. După câteva drumuri cu gropi nu au nicio problemă.',
+  },
+];
+
 // ── Seeded PRNG Generator (Deterministic per Product ID) ──────────────────────
 function createPRNG(seedStr: string) {
   let h = 2166136261 >>> 0;
@@ -328,6 +355,8 @@ export function generateProductReviews(product: ReviewProductInput): ReviewItem[
     templates = [...TOYS_REVIEWS, ...GENERAL_REVIEWS];
   } else if (/craciun|instalati|turturi|brad|luminit/i.test(fullText)) {
     templates = [...CHRISTMAS_LIGHTS_REVIEWS, ...GENERAL_REVIEWS];
+  } else if (/alcar|jant[aă]|anvelop|roat[aă]|roti|tpms|dezent|dotz|aez|nexen|auto/i.test(fullText)) {
+    templates = [...AUTO_WHEELS_REVIEWS, ...GENERAL_REVIEWS];
   }
 
   const reviews: ReviewItem[] = [];
