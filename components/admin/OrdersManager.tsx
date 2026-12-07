@@ -19,6 +19,7 @@ import {
   Search,
   Filter,
   Check,
+  ExternalLink,
 } from 'lucide-react';
 import OrderStatusSelector from './OrderStatusSelector';
 import OrderDetailsModal, { OrderModalData } from './OrderDetailsModal';
@@ -273,23 +274,47 @@ export default function OrdersManager({ orders }: OrdersManagerProps) {
                         Produse Comandate:
                       </span>
                       <div className="space-y-2">
-                        {o.items.map((item) => (
-                          <div key={item.id} className="flex items-center gap-3">
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              className="w-12 h-12 object-cover rounded-xl bg-white border border-gray-200 flex-shrink-0"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <p className="font-black text-xs sm:text-sm text-gray-900 line-clamp-1">
-                                <span className="text-blue-700 font-black">{item.quantity}x</span> {item.title}
-                              </p>
-                              <p className="text-xs text-gray-500 font-semibold mt-0.5">
-                                {item.price.toFixed(2)} LEI / buc.
-                              </p>
+                        {o.items.map((item) => {
+                          const content = (
+                            <>
+                              <img
+                                src={item.image}
+                                alt={item.title}
+                                className="w-12 h-12 object-cover rounded-xl bg-white border border-gray-200 group-hover/prod:border-blue-300 flex-shrink-0 transition-colors"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <p className="font-black text-xs sm:text-sm text-gray-900 group-hover/prod:text-blue-700 group-hover/prod:underline line-clamp-1 flex items-center gap-1 transition-colors">
+                                  <span className="truncate">
+                                    <span className="text-blue-700 font-black">{item.quantity}x</span> {item.title}
+                                  </span>
+                                  {item.productUrl && (
+                                    <ExternalLink size={13} className="text-blue-600 flex-shrink-0 opacity-60 group-hover/prod:opacity-100" />
+                                  )}
+                                </p>
+                                <p className="text-xs text-gray-500 font-semibold mt-0.5">
+                                  {item.price.toFixed(2)} LEI / buc.
+                                </p>
+                              </div>
+                            </>
+                          );
+
+                          return item.productUrl ? (
+                            <Link
+                              key={item.id}
+                              href={item.productUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Deschide pagina produsului pe site"
+                              className="group/prod flex items-center gap-3 rounded-xl p-1.5 -m-1.5 hover:bg-blue-50/80 transition-colors cursor-pointer"
+                            >
+                              {content}
+                            </Link>
+                          ) : (
+                            <div key={item.id} className="flex items-center gap-3">
+                              {content}
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
 

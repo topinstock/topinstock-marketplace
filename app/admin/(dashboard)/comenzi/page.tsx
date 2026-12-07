@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
 import { safeJsonParse } from '@/lib/utils';
+import { SEOManager } from '@/lib/seo';
 import OrdersManager from '@/components/admin/OrdersManager';
 import { OrderModalData } from '@/components/admin/OrderDetailsModal';
 
@@ -29,7 +30,7 @@ export default async function AdminOrdersPage() {
         orderItems: {
           where: isVendor && vendorId ? { vendorId } : undefined,
           include: {
-            product: { select: { title: true, images: true, slug: true } },
+            product: { select: { id: true, title: true, images: true, slug: true, sku: true } },
             vendor: { select: { storeName: true } },
           },
         },
@@ -102,6 +103,14 @@ VALOARE RAMBURS: ${
           const productImages = safeJsonParse<string[]>(item.product?.images, [
             '/images/product_laptop.jpg',
           ]);
+          const productUrl = item.product?.slug
+            ? SEOManager.buildProductUrl({
+                slug: item.product.slug,
+                id: item.product.id || item.productId,
+                sku: item.product.sku,
+              })
+            : `/produse?search=${encodeURIComponent(item.product?.title || '')}`;
+
           return {
             id: item.id,
             title: item.product?.title || 'Produs TOPinStock',
@@ -109,6 +118,8 @@ VALOARE RAMBURS: ${
             price: Number(item.price),
             quantity: item.quantity,
             vendor: item.vendor?.storeName || 'Magazin Oficial',
+            productUrl,
+            sku: item.product?.sku || null,
           };
         }),
       };
