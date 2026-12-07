@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
 import { safeJsonParse } from '@/lib/utils';
 import { SEOManager } from '@/lib/seo';
+import { resolveProductSupplier } from '@/lib/supplier';
 import OrdersManager from '@/components/admin/OrdersManager';
 import { OrderModalData } from '@/components/admin/OrderDetailsModal';
 
@@ -30,7 +31,7 @@ export default async function AdminOrdersPage() {
         orderItems: {
           where: isVendor && vendorId ? { vendorId } : undefined,
           include: {
-            product: { select: { id: true, title: true, images: true, slug: true, sku: true } },
+            product: { select: { id: true, title: true, images: true, slug: true, sku: true, attributes: true } },
             vendor: { select: { storeName: true } },
           },
         },
@@ -111,6 +112,13 @@ VALOARE RAMBURS: ${
               })
             : `/produse?search=${encodeURIComponent(item.product?.title || '')}`;
 
+          const supplier = resolveProductSupplier({
+            sku: item.product?.sku,
+            title: item.product?.title,
+            images: item.product?.images,
+            attributes: item.product?.attributes,
+          });
+
           return {
             id: item.id,
             title: item.product?.title || 'Produs TOPinStock',
@@ -120,6 +128,7 @@ VALOARE RAMBURS: ${
             vendor: item.vendor?.storeName || 'Magazin Oficial',
             productUrl,
             sku: item.product?.sku || null,
+            supplier,
           };
         }),
       };

@@ -25,6 +25,7 @@ import OrderStatusSelector from './OrderStatusSelector';
 import OrderDetailsModal, { OrderModalData } from './OrderDetailsModal';
 import CopyAwbButton from './CopyAwbButton';
 import CallClientModal from './CallClientModal';
+import SupplierOriginBadge from './SupplierOriginBadge';
 import { cn } from '@/lib/utils';
 
 interface OrdersManagerProps {
@@ -273,7 +274,7 @@ export default function OrdersManager({ orders }: OrdersManagerProps) {
                       <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
                         Produse Comandate:
                       </span>
-                      <div className="space-y-2">
+                      <div className="space-y-3">
                         {o.items.map((item) => {
                           const content = (
                             <>
@@ -298,20 +299,24 @@ export default function OrdersManager({ orders }: OrdersManagerProps) {
                             </>
                           );
 
-                          return item.productUrl ? (
-                            <Link
-                              key={item.id}
-                              href={item.productUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title="Deschide pagina produsului pe site"
-                              className="group/prod flex items-center gap-3 rounded-xl p-1.5 -m-1.5 hover:bg-blue-50/80 transition-colors cursor-pointer"
-                            >
-                              {content}
-                            </Link>
-                          ) : (
-                            <div key={item.id} className="flex items-center gap-3">
-                              {content}
+                          return (
+                            <div key={item.id}>
+                              {item.productUrl ? (
+                                <Link
+                                  href={item.productUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  title="Deschide pagina produsului pe site"
+                                  className="group/prod flex items-center gap-3 rounded-xl p-1.5 -m-1.5 hover:bg-blue-50/80 transition-colors cursor-pointer"
+                                >
+                                  {content}
+                                </Link>
+                              ) : (
+                                <div className="flex items-center gap-3">{content}</div>
+                              )}
+                              <div className="pl-[60px]">
+                                <SupplierOriginBadge supplier={item.supplier} />
+                              </div>
                             </div>
                           );
                         })}

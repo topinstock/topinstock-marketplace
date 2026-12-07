@@ -22,6 +22,8 @@ import {
 import CopyAwbButton from './CopyAwbButton';
 import OrderStatusSelector from './OrderStatusSelector';
 import CallClientModal from './CallClientModal';
+import SupplierOriginBadge from './SupplierOriginBadge';
+import type { SupplierOriginInfo } from '@/lib/supplier';
 import { cn, formatPrice } from '@/lib/utils';
 
 export interface OrderItemModalData {
@@ -33,6 +35,7 @@ export interface OrderItemModalData {
   vendor: string;
   productUrl?: string;
   sku?: string | null;
+  supplier?: SupplierOriginInfo | null;
 }
 
 export interface OrderModalData {
@@ -297,63 +300,60 @@ export default function OrderDetailsModal({
                     </div>
 
                     <div className="space-y-3 max-h-60 overflow-y-auto pr-1 divide-y divide-gray-100">
-                      {order.items.map((item) => (
-                        <div key={item.id} className="pt-2 first:pt-0 flex items-center gap-3">
-                          {item.productUrl ? (
-                            <a
-                              href={item.productUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title="Deschide pagina produsului pe site"
-                              className="group/item flex items-center gap-3 min-w-0 flex-1 rounded-xl p-1 -m-1 hover:bg-blue-50/70 transition-colors"
-                            >
-                              <img
-                                src={item.image}
-                                alt={item.title}
-                                className="w-12 h-12 rounded-xl object-cover bg-white border border-gray-200 group-hover/item:border-blue-300 flex-shrink-0 transition-colors"
-                              />
-                              <div className="min-w-0 flex-1">
-                                <h4 className="font-bold text-xs text-gray-900 group-hover/item:text-blue-700 group-hover/item:underline line-clamp-2 flex items-start gap-1">
-                                  <span className="flex-1">{item.title}</span>
+                      {order.items.map((item) => {
+                        const itemBody = (
+                          <>
+                            <img
+                              src={item.image}
+                              alt={item.title}
+                              className="w-12 h-12 rounded-xl object-cover bg-white border border-gray-200 group-hover/item:border-blue-300 flex-shrink-0 transition-colors"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <h4 className="font-bold text-xs text-gray-900 group-hover/item:text-blue-700 group-hover/item:underline line-clamp-2 flex items-start gap-1">
+                                <span className="flex-1">{item.title}</span>
+                                {item.productUrl && (
                                   <ExternalLink size={12} className="text-blue-600 flex-shrink-0 mt-0.5 opacity-70 group-hover/item:opacity-100" />
-                                </h4>
-                                <div className="flex items-center gap-2 text-[11px] text-gray-400 mt-0.5">
-                                  <span>Vândut de {item.vendor}</span>
-                                  <span>•</span>
-                                  <span className="font-bold text-gray-700">
-                                    {item.quantity} x {item.price.toFixed(2)} LEI
-                                  </span>
-                                </div>
+                                )}
+                              </h4>
+                              <div className="flex items-center gap-2 text-[11px] text-gray-400 mt-0.5">
+                                <span>Vândut de {item.vendor}</span>
+                                <span>•</span>
+                                <span className="font-bold text-gray-700">
+                                  {item.quantity} x {item.price.toFixed(2)} LEI
+                                </span>
                               </div>
-                            </a>
-                          ) : (
-                            <>
-                              <img
-                                src={item.image}
-                                alt={item.title}
-                                className="w-12 h-12 rounded-xl object-cover bg-white border border-gray-200 flex-shrink-0"
-                              />
-                              <div className="min-w-0 flex-1">
-                                <h4 className="font-bold text-xs text-gray-900 line-clamp-2">
-                                  {item.title}
-                                </h4>
-                                <div className="flex items-center gap-2 text-[11px] text-gray-400 mt-0.5">
-                                  <span>Vândut de {item.vendor}</span>
-                                  <span>•</span>
-                                  <span className="font-bold text-gray-700">
-                                    {item.quantity} x {item.price.toFixed(2)} LEI
-                                  </span>
-                                </div>
+                            </div>
+                          </>
+                        );
+
+                        return (
+                          <div key={item.id} className="pt-2 first:pt-0 flex items-start gap-3">
+                            <div className="min-w-0 flex-1">
+                              {item.productUrl ? (
+                                <a
+                                  href={item.productUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  title="Deschide pagina produsului pe site"
+                                  className="group/item flex items-center gap-3 min-w-0 rounded-xl p-1 -m-1 hover:bg-blue-50/70 transition-colors"
+                                >
+                                  {itemBody}
+                                </a>
+                              ) : (
+                                <div className="flex items-center gap-3 min-w-0">{itemBody}</div>
+                              )}
+                              <div className="pl-[60px]">
+                                <SupplierOriginBadge supplier={item.supplier} />
                               </div>
-                            </>
-                          )}
-                          <div className="text-right flex-shrink-0">
-                            <span className="font-black text-xs text-gray-900">
-                              {(item.price * item.quantity).toFixed(2)} LEI
-                            </span>
+                            </div>
+                            <div className="text-right flex-shrink-0 pt-1">
+                              <span className="font-black text-xs text-gray-900">
+                                {(item.price * item.quantity).toFixed(2)} LEI
+                              </span>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
 
