@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Sparkles,
   ShieldCheck,
-  Flame,
   CookingPot,
   Bike,
   Coffee,
@@ -27,7 +26,6 @@ interface Slide {
   ctaHref: string;
   type:
     | 'joma'
-    | 'blackFriday'
     | 'brazi'
     | 'cookware'
     | 'bike'
@@ -42,21 +40,11 @@ const SLIDES: Slide[] = [
     image: '/images/banners/banner-joma-cluburi.webp',
     badge: '⚽ DISTRIBUITOR OFICIAL JOMA',
     title: 'ECHIPAMENTE & TRENINGURI ECHIPE',
-    highlight: 'MINIM 10 COMENZI • OFICIAL',
+    highlight: 'MINIM 10 BUCĂȚI • OFICIAL',
     desc: 'Distribuitor oficial Joma. Preț la cerere pentru cluburi, academii și echipe. Personalizare la cerere cu stemă și numere.',
     ctaText: 'Solicită Ofertă Joma',
     ctaHref: '/cluburi-fotbal',
     type: 'joma',
-  },
-  {
-    image: '/images/hero-black-friday.jpg',
-    badge: '🔥 BLACK FRIDAY',
-    title: 'BLACK FRIDAY',
-    highlight: '20 - 30 NOIEMBRIE',
-    desc: 'Mii de produse originale cu reduceri masive și livrare rapidă din depozit.',
-    ctaText: 'Descoperă Ofertele',
-    ctaHref: '/produse',
-    type: 'blackFriday',
   },
   {
     image: '/images/banner-black-friday-brazi.jpg',
@@ -242,11 +230,6 @@ export default function HeroSection() {
                         <ShieldCheck size={11} className="text-slate-950 shrink-0" />
                         <span>{slide.badge}</span>
                       </span>
-                    ) : slide.type === 'blackFriday' ? (
-                      <span className="inline-flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-amber-500 to-[#F5436A] text-white text-[9px] sm:text-xs font-black px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full uppercase tracking-wider shadow-md">
-                        <Flame size={11} className="text-amber-200 fill-amber-200 shrink-0" />
-                        <span>{slide.badge}</span>
-                      </span>
                     ) : slide.type === 'cookware' ? (
                       <span className="inline-flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-[#29DCFA] to-[#008fa8] text-slate-950 text-[9px] sm:text-xs font-black px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full uppercase tracking-wider shadow-md">
                         <CookingPot size={11} className="text-slate-950 shrink-0" />
@@ -277,8 +260,6 @@ export default function HeroSection() {
                       className={`block text-xs sm:text-lg md:text-2xl font-black tracking-normal mt-0.5 ${
                         slide.type === 'joma'
                           ? 'text-amber-300'
-                          : slide.type === 'blackFriday'
-                          ? 'bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 bg-clip-text text-transparent'
                           : slide.type === 'cookware'
                           ? 'text-[#29DCFA]'
                           : slide.type === 'bike'

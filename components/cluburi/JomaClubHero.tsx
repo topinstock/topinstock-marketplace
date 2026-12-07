@@ -35,7 +35,7 @@ export default function JomaClubHero() {
           <div className="relative w-full h-[360px] sm:h-[420px] md:h-[460px]">
             <Image
               src="/images/banners/banner-joma-cluburi.webp"
-              alt="Distribuitor Oficial Joma - Preț la Cerere pentru Echipe - Minim 10 Comenzi - Personalizare la Cerere"
+              alt="Distribuitor Oficial Joma - Preț la Cerere pentru Echipe - Minim 10 Bucăți - Personalizare la Cerere"
               fill
               priority
               className="object-cover object-center"
@@ -71,7 +71,7 @@ export default function JomaClubHero() {
                     </span>
                     <span className="text-slate-500">•</span>
                     <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-300">
-                      Minim 10 comenzi
+                      Minim 10 bucăți
                     </span>
                   </div>
                   <h1 className="text-xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
@@ -115,7 +115,7 @@ export default function JomaClubHero() {
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-500/20 text-amber-200 border border-amber-500/40 text-xs font-black uppercase tracking-wider">
                 <Users size={13} />
-                Minim 10 Comenzi
+                Minim 10 Bucăți
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-black uppercase tracking-wider">
                 <Sparkles size={13} />
@@ -164,7 +164,7 @@ export default function JomaClubHero() {
               <Users size={20} />
             </div>
             <div>
-              <h4 className="text-sm font-black text-white">Comandă Minim 10 Comenzi</h4>
+              <h4 className="text-sm font-black text-white">Comandă Minim 10 Bucăți</h4>
               <p className="text-xs text-slate-300 mt-1">
                 Echipăm loturi complete de juniori, echipe de seniori sau academii, de la un prag minim de 10 bucăți per model.
               </p>

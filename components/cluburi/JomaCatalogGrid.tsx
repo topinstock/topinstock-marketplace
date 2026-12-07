@@ -111,7 +111,7 @@ export default function JomaCatalogGrid({
           <div>
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <span className="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[11px] font-black uppercase tracking-wider">
-                Minim 10 comenzi / echipă
+                Minim 10 bucăți / echipă
               </span>
               <span className="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 text-[11px] font-black uppercase tracking-wider">
                 Preț la cerere pentru echipe
@@ -319,7 +319,7 @@ export default function JomaCatalogGrid({
                         <ul className="mt-1.5 space-y-0.5 text-[10px] font-bold text-amber-800">
                           <li className="flex items-center gap-1">
                             <Check size={11} className="text-emerald-600" />
-                            <span>Minim 10 comenzi per model</span>
+                            <span>Minim 10 bucăți per model</span>
                           </li>
                           <li className="flex items-center gap-1">
                             <Check size={11} className="text-emerald-600" />

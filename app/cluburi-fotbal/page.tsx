@@ -5,16 +5,16 @@ import JomaClubPageClient, { type JomaProductItem } from '@/components/cluburi/J
 export const revalidate = 300; // Edge ISR cache for 5 minutes
 
 export const metadata: Metadata = {
-  title: 'Distribuitor Oficial Joma | Echipamente & Treninguri pentru Echipe | Minim 10 Comenzi | TOPinStock',
+  title: 'Distribuitor Oficial Joma | Echipamente & Treninguri pentru Echipe | Minim 10 Bucăți | TOPinStock',
   description:
-    'Distribuitor oficial Joma în România. Echipamente complete, tricouri de meci și treninguri oficiale Joma pentru cluburi de fotbal și academii sportive. Preț la cerere pentru echipe, minim 10 comenzi, personalizare la cerere cu stemă, numere și sponsori.',
+    'Distribuitor oficial Joma în România. Echipamente complete, tricouri de meci și treninguri oficiale Joma pentru cluburi de fotbal și academii sportive. Preț la cerere pentru echipe, minim 10 bucăți, personalizare la cerere cu stemă, numere și sponsori.',
   keywords: [
     'distribuitor oficial joma',
     'treninguri joma cluburi',
     'tricouri meci joma echipe',
     'echipamente fotbal joma',
     'pret la cerere echipe joma',
-    'joma minim 10 comenzi',
+    'joma minim 10 bucati',
     'personalizare echipamente fotbal',
     'joma danubio',
     'joma academy',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Distribuitor Oficial Joma — Echipamente, Treninguri & Tricouri Echipe',
-    description: 'Preț la cerere pentru echipe • Minim 10 comenzi • Personalizare la cerere cu stemă și numere.',
+    description: 'Preț la cerere pentru echipe • Minim 10 bucăți • Personalizare la cerere cu stemă și numere.',
     url: 'https://topinstock.ro/cluburi-fotbal',
     siteName: 'TOPinStock',
     images: [

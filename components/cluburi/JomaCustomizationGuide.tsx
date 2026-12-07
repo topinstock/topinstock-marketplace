@@ -89,7 +89,7 @@ export default function JomaCustomizationGuide() {
             </div>
             <div>
               <h4 className="text-sm font-black text-amber-950">
-                Condiție esențială: Distribuitor Oficial Joma • Comandă minimă 10 comenzi / bucăți
+                Condiție esențială: Distribuitor Oficial Joma • Comandă minimă 10 bucăți
               </h4>
               <p className="text-xs text-amber-800 mt-0.5">
                 Această secțiune este dedicată exclusiv cluburilor sportive, academiilor de fotbal, școlilor și asociațiilor (minim 10 bucăți). Preț la cerere și personalizare la cerere incluse. Pentru comenzi individuale (1 bucată), vizitează catalogul general de produse.

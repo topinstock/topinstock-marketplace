@@ -54,7 +54,7 @@ export default function JomaQuoteForm({ initialModel, initialColor }: JomaQuoteF
     }
 
     if (quantity < 10) {
-      setError('Comanda minimă pentru personalizare echipamente este de 10 comenzi / seturi.');
+      setError('Comanda minimă pentru personalizare echipamente este de 10 bucăți / seturi.');
       return;
     }
 
@@ -261,7 +261,7 @@ export default function JomaQuoteForm({ initialModel, initialColor }: JomaQuoteF
                   />
                   {quantity < 10 && (
                     <span className="text-[11px] text-amber-400 font-bold block mt-1">
-                      Minim 10 comenzi / seturi per model.
+                      Minim 10 bucăți / seturi per model.
                     </span>
                   )}
                 </div>
