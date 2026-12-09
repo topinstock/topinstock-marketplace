@@ -507,6 +507,69 @@ export class SEOManager {
   }
 
   /**
+   * Curăță descrierea produsului pentru JSON-LD Product Schema (Google Merchant Listings):
+   * - Elimină tag-urile HTML, blocurile script/style și imagini base64 (data:image/...)
+   * - Decodează entitățile HTML și normalizează spațiile albe
+   * - Garantează o lungime validă (min 25 caractere prin fallback automat, max 4500 caractere < 5000 Google limit)
+   */
+  static sanitizeProductSchemaDescription(product: CatalogProduct, maxLength = 4500): string {
+    const safeMax = Math.max(100, Math.min(maxLength, 4900));
+    const clamp = (text: string): string => {
+      if (text.length <= safeMax) return text;
+      const sliced = text.slice(0, safeMax - 3);
+      const lastSpace = sliced.lastIndexOf(' ');
+      const cutPoint = lastSpace > safeMax * 0.8 ? lastSpace : sliced.length;
+      return `${sliced.slice(0, cutPoint).trimEnd()}...`;
+    };
+
+    const raw = (product.description || '').trim();
+    if (!raw) {
+      return clamp(this.composeProductDescription(product));
+    }
+
+    const HTML_ENTITIES: Record<string, string> = {
+      amp: '&',
+      nbsp: ' ',
+      quot: '"',
+      apos: "'",
+      lt: '<',
+      gt: '>',
+      ndash: '-',
+      mdash: '-',
+      deg: '°',
+      times: '×',
+      reg: '®',
+      copy: '©',
+      euro: '€',
+      hellip: '...',
+    };
+
+    const plain = raw
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+/gi, ' ')
+      .replace(/<\/(?:p|h[1-6]|li|div|tr|section|article|blockquote)>|<br\s*\/?>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&#(\d+);/g, (_, dec) => {
+        const code = Number(dec);
+        return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
+      })
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+        const code = parseInt(hex, 16);
+        return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
+      })
+      .replace(/&([a-z]+);/gi, (full, name) => HTML_ENTITIES[name.toLowerCase()] ?? full)
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (plain.length < 25) {
+      return clamp(this.composeProductDescription(product));
+    }
+
+    return clamp(plain);
+  }
+
+  /**
    * Compoziție Titlu Pagină de Categorie în stil eMAG.ro:
    * "Cauți {Nume Categorie}? Alege din {Numar Produse} produse - Prețuri de la {Pret Minim} Lei | {Nume Marketplace}"
    */
@@ -1471,7 +1534,7 @@ export class SEOManager {
       '@type': 'Product',
       name: product.title,
       image: images,
-      description: product.description || this.composeProductDescription(product),
+      description: this.sanitizeProductSchemaDescription(product),
       sku: product.sku || product.id,
       mpn: product.id,
       brand: {
