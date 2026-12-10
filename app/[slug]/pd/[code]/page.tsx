@@ -63,13 +63,20 @@ export default async function EmagProductDetailPage({ params }: EmagProductDetai
   const breadcrumbs = SEOManager.buildProductBreadcrumbs(product);
   const breadcrumbJsonLd = SEOManager.getBreadcrumbsJsonLd(breadcrumbs);
 
+  const canEmitProductSchema = Boolean(
+    productJsonLd &&
+      (productJsonLd.offers || productJsonLd.aggregateRating || productJsonLd.review)
+  );
+
   return (
     <>
       {/* ── JSON-LD Structured Data for Googlebot & Rich Snippets ── */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}
-      />
+      {canEmitProductSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}

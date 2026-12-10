@@ -27,6 +27,8 @@ export const SEO_CONFIG = {
   locale: 'ro_RO',
   currency: 'RON',
   returnDays: 30,
+  shippingFee: 19,
+  freeShippingThreshold: 300,
 };
 
 // Mapare denumiri de categorii la singular tehnic (stil catalog eMAG)
@@ -506,6 +508,122 @@ export class SEOManager {
     return `Cumpara ${product.title} de la ${SEO_CONFIG.marketplaceName}! Ai libertatea sa platesti in rate, beneficiezi de promotiile zilei, deschiderea coletului la livrare, retur gratuit in 30 de zile si Instant Money Back. Vezi ${reviewsCount} review-uri de la clienti!`;
   }
 
+  private static clampSchemaText(text: string, maxLength: number): string {
+    if (text.length <= maxLength) return text;
+    const sliced = text.slice(0, maxLength - 3);
+    const lastSpace = sliced.lastIndexOf(' ');
+    const cutPoint = lastSpace > maxLength * 0.8 ? lastSpace : sliced.length;
+    return `${sliced.slice(0, cutPoint).trimEnd()}...`;
+  }
+
+  /**
+   * Curăță numele produsului pentru JSON-LD Product Schema (max 150 caractere Google Merchant Listings).
+   */
+  static sanitizeProductSchemaName(product: CatalogProduct, maxLength = 150): string {
+    const cleaned = (product.title || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[\u0000-\u001F\u007F]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned) return 'Produs TOPinStock';
+    return this.clampSchemaText(cleaned, Math.max(30, maxLength));
+  }
+
+  /**
+   * Curăță și validează URL-urile de imagini pentru JSON-LD (elimină newline/spații/data URIs).
+   */
+  static sanitizeSchemaImages(rawImages?: string[]): string[] {
+    const input = rawImages && rawImages.length > 0 ? rawImages : [SEO_CONFIG.defaultOgImage];
+    const cleanList = input
+      .map((img) => (typeof img === 'string' ? img.replace(/[\r\n\t]+/g, '').trim() : ''))
+      .filter((img) => img.length > 1 && !img.startsWith('data:'))
+      .map((img) => {
+        const abs = img.startsWith('http://') || img.startsWith('https://') ? img : this.buildCanonicalUrl(img);
+        return abs.replace(/ /g, '%20');
+      });
+    return cleanList.length > 0 ? cleanList : [this.buildCanonicalUrl(SEO_CONFIG.defaultOgImage)];
+  }
+
+  /**
+   * Extrage și validează matematic codul GTIN/EAN-8/12/13/14 (GS1 check digit).
+   */
+  static extractValidGtin(
+    attributes?: Record<string, any> | null
+  ): { key: 'gtin8' | 'gtin12' | 'gtin13' | 'gtin14'; value: string } | null {
+    if (!attributes || typeof attributes !== 'object') return null;
+    const candidate =
+      attributes.gtin13 ||
+      attributes.gtin14 ||
+      attributes.gtin12 ||
+      attributes.gtin8 ||
+      attributes.gtin ||
+      attributes.ean ||
+      attributes['Cod EAN'] ||
+      attributes.barcode;
+    if (typeof candidate !== 'string' && typeof candidate !== 'number') return null;
+    const code = String(candidate).replace(/\s+/g, '').trim();
+    if (!/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(code)) return null;
+
+    const digits = code.split('').map(Number);
+    const checkDigit = digits.pop()!;
+    const sum = digits.reverse().reduce((acc, d, idx) => acc + d * (idx % 2 === 0 ? 3 : 1), 0);
+    if ((10 - (sum % 10)) % 10 !== checkDigit) return null;
+
+    const key =
+      code.length === 8
+        ? 'gtin8'
+        : code.length === 12
+        ? 'gtin12'
+        : code.length === 14
+        ? 'gtin14'
+        : 'gtin13';
+    return { key, value: code };
+  }
+
+  /**
+   * Construiește blocurile oficiale Google Merchant Listings: OfferShippingDetails + MerchantReturnPolicy.
+   */
+  static buildOfferFulfillment(price: number) {
+    const shippingCost = price >= SEO_CONFIG.freeShippingThreshold ? '0.00' : SEO_CONFIG.shippingFee.toFixed(2);
+    return {
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: shippingCost,
+          currency: SEO_CONFIG.currency,
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'RO',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 3,
+            unitCode: 'DAY',
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'RO',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: SEO_CONFIG.returnDays,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/FreeReturn',
+      },
+    };
+  }
+
   /**
    * Curăță descrierea produsului pentru JSON-LD Product Schema (Google Merchant Listings):
    * - Elimină tag-urile HTML, blocurile script/style și imagini base64 (data:image/...)
@@ -514,17 +632,10 @@ export class SEOManager {
    */
   static sanitizeProductSchemaDescription(product: CatalogProduct, maxLength = 4500): string {
     const safeMax = Math.max(100, Math.min(maxLength, 4900));
-    const clamp = (text: string): string => {
-      if (text.length <= safeMax) return text;
-      const sliced = text.slice(0, safeMax - 3);
-      const lastSpace = sliced.lastIndexOf(' ');
-      const cutPoint = lastSpace > safeMax * 0.8 ? lastSpace : sliced.length;
-      return `${sliced.slice(0, cutPoint).trimEnd()}...`;
-    };
 
     const raw = (product.description || '').trim();
     if (!raw) {
-      return clamp(this.composeProductDescription(product));
+      return this.clampSchemaText(this.composeProductDescription(product), safeMax);
     }
 
     const HTML_ENTITIES: Record<string, string> = {
@@ -559,14 +670,15 @@ export class SEOManager {
         return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
       })
       .replace(/&([a-z]+);/gi, (full, name) => HTML_ENTITIES[name.toLowerCase()] ?? full)
+      .replace(/[\u0000-\u001F\u007F]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
 
     if (plain.length < 25) {
-      return clamp(this.composeProductDescription(product));
+      return this.clampSchemaText(this.composeProductDescription(product), safeMax);
     }
 
-    return clamp(plain);
+    return this.clampSchemaText(plain, safeMax);
   }
 
   /**
@@ -1440,39 +1552,49 @@ export class SEOManager {
     }
 
     const canonicalUrl = this.buildCanonicalUrl(this.buildProductUrl(product));
-    const brandName = this.extractBrand(product);
-    const primaryVendorName = product.vendor?.storeName || 'TOPinStock';
+    const rawBrand = this.extractBrand(product).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const brandName = rawBrand.length >= 2 ? rawBrand.slice(0, 70) : 'TOPinStock';
+    const primaryVendorName = (product.vendor?.storeName || 'TOPinStock').trim();
     const primaryInStock = product.stock > 0;
     const priceValidUntil = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000)
       .toISOString()
       .split('T')[0];
 
-    // Array cu toate imaginile produsului convertite la URL-uri absolute
-    const rawImages =
-      product.images && product.images.length > 0
-        ? product.images
-        : [SEO_CONFIG.defaultOgImage];
-    const images = rawImages.map((img) =>
-      img.startsWith('http') ? img : this.buildCanonicalUrl(img)
+    // Array cu toate imaginile produsului convertite la URL-uri absolute valide
+    const images = this.sanitizeSchemaImages(product.images);
+
+    // Extragere GTIN/EAN validat matematic din atribute
+    const gtinInfo = this.extractValidGtin(
+      product.attributes && typeof product.attributes === 'object' ? product.attributes : null
     );
 
-    // Extragere GTIN13 / EAN din atribute dacă există
-    let gtin13: string | undefined = undefined;
-    if (product.attributes && typeof product.attributes === 'object') {
-      const candidate =
-        product.attributes.gtin13 ||
-        product.attributes.gtin ||
-        product.attributes.ean ||
-        product.attributes.barcode;
-      if (candidate && typeof candidate === 'string' && /^\d{8,14}$/.test(candidate.trim())) {
-        gtin13 = candidate.trim();
-      }
-    }
+    const buildSingleOffer = (offer: {
+      price: number;
+      inStock: boolean;
+      sellerName: string;
+      url: string;
+    }) => {
+      const fulfillment = this.buildOfferFulfillment(offer.price);
+      return {
+        '@type': 'Offer',
+        url: offer.url,
+        priceCurrency: SEO_CONFIG.currency,
+        price: offer.price.toFixed(2),
+        priceValidUntil,
+        itemCondition: 'https://schema.org/NewCondition',
+        availability: offer.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        seller: {
+          '@type': 'Organization',
+          name: offer.sellerName,
+        },
+        ...fulfillment,
+      };
+    };
 
-    // Logica Marketplace pentru offers: Single Offer vs AggregateOffer
-    let offersData: any;
-    if (additionalOffers && additionalOffers.length > 0) {
-      // Modelul eMAG cu mai mulți selleri ("Alte X oferte de la Y Lei")
+    // Logica Marketplace pentru offers: doar pentru oferte cu preț > 0 (produsele B2B cu price <= 0 omit offers ca să nu încalce Google Merchant Listings)
+    const validExtraOffers = (additionalOffers || []).filter((o) => Number(o.price) > 0);
+    let offersData: any = undefined;
+    if (validExtraOffers.length > 0 && product.price > 0) {
       const allOffers = [
         {
           price: product.price,
@@ -1480,10 +1602,10 @@ export class SEOManager {
           sellerName: primaryVendorName,
           url: canonicalUrl,
         },
-        ...additionalOffers.map((o) => ({
+        ...validExtraOffers.map((o) => ({
           price: o.price,
           inStock: (o.stock ?? 1) > 0,
-          sellerName: o.sellerName,
+          sellerName: o.sellerName || primaryVendorName,
           url: o.url || canonicalUrl,
         })),
       ];
@@ -1498,86 +1620,87 @@ export class SEOManager {
         highPrice: highPrice.toFixed(2),
         priceCurrency: SEO_CONFIG.currency,
         offerCount: allOffers.length,
-        offers: allOffers.map((o) => ({
-          '@type': 'Offer',
-          url: o.url,
-          priceCurrency: SEO_CONFIG.currency,
-          price: o.price.toFixed(2),
-          priceValidUntil,
-          itemCondition: 'https://schema.org/NewCondition',
-          availability: o.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-          seller: {
-            '@type': 'Organization',
-            name: o.sellerName,
-          },
-        })),
+        offers: allOffers.map(buildSingleOffer),
       };
-    } else {
-      // Un singur seller oficial
-      offersData = {
-        '@type': 'Offer',
+    } else if (product.price > 0) {
+      offersData = buildSingleOffer({
+        price: product.price,
+        inStock: primaryInStock,
+        sellerName: primaryVendorName,
         url: canonicalUrl,
-        priceCurrency: SEO_CONFIG.currency,
-        price: product.price.toFixed(2),
-        priceValidUntil,
-        itemCondition: 'https://schema.org/NewCondition',
-        availability: primaryInStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-        seller: {
-          '@type': 'Organization',
-          name: primaryVendorName,
-        },
-      };
+      });
+    } else if (validExtraOffers.length > 0) {
+      offersData = buildSingleOffer({
+        price: validExtraOffers[0].price,
+        inStock: (validExtraOffers[0].stock ?? 1) > 0,
+        sellerName: validExtraOffers[0].sellerName || primaryVendorName,
+        url: validExtraOffers[0].url || canonicalUrl,
+      });
     }
+
+    const cleanSku = (product.sku || product.id || '').trim().slice(0, 50) || product.id;
+    const cleanMpn = (product.id || '').trim().slice(0, 50);
 
     const schema: Record<string, any> = {
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: product.title,
+      name: this.sanitizeProductSchemaName(product),
       image: images,
       description: this.sanitizeProductSchemaDescription(product),
-      sku: product.sku || product.id,
-      mpn: product.id,
+      sku: cleanSku,
+      mpn: cleanMpn,
       brand: {
         '@type': 'Brand',
         name: brandName,
       },
-      offers: offersData,
     };
 
-    if (gtin13) {
-      schema.gtin13 = gtin13;
+    if (offersData) {
+      schema.offers = offersData;
+    }
+
+    if (gtinInfo) {
+      schema[gtinInfo.key] = gtinInfo.value;
     }
 
     // Include aggregateRating DOAR dacă produsul are cel puțin 1 review aprobat
     const hasApprovedReviews = Boolean(product.reviewsCount && product.reviewsCount > 0);
     if (hasApprovedReviews) {
-      const ratingVal = product.rating > 0 ? product.rating : 4.8;
+      const clampedRating = Math.min(5, Math.max(1, product.rating > 0 ? product.rating : 4.8));
       schema.aggregateRating = {
         '@type': 'AggregateRating',
-        ratingValue: ratingVal.toFixed(1),
-        reviewCount: product.reviewsCount,
+        ratingValue: clampedRating.toFixed(1),
+        reviewCount: Math.max(1, Math.round(product.reviewsCount)),
         bestRating: '5',
         worstRating: '1',
       };
 
-      // Include ultimele 3-5 recenzii reale
-      if (reviewsList && reviewsList.length > 0) {
-        schema.review = reviewsList.slice(0, 5).map((r) => ({
-          '@type': 'Review',
-          author: {
-            '@type': 'Person',
-            name: r.author,
-          },
-          datePublished: r.datePublished || new Date(Date.now() - 5 * 86400000).toISOString().split('T')[0],
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: Number(r.rating || 5).toFixed(1),
-            bestRating: '5',
-            worstRating: '1',
-          },
-          name: r.name || 'Recenzie cumpărător verificat',
-          reviewBody: r.reviewBody,
-        }));
+      // Include ultimele 3-5 recenzii reale validate
+      const validReviews = (reviewsList || []).filter((r) => (r.reviewBody || '').trim().length > 0);
+      if (validReviews.length > 0) {
+        schema.review = validReviews.slice(0, 5).map((r) => {
+          const rVal = Math.min(5, Math.max(1, Number(r.rating) || 5));
+          const rawDate = (r.datePublished || '').trim();
+          const datePublished = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+            ? rawDate
+            : new Date(Date.now() - 5 * 86400000).toISOString().split('T')[0];
+          return {
+            '@type': 'Review',
+            author: {
+              '@type': 'Person',
+              name: (r.author || '').trim() || 'Client TOPinStock',
+            },
+            datePublished,
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: rVal.toFixed(1),
+              bestRating: '5',
+              worstRating: '1',
+            },
+            name: (r.name || '').trim() || 'Recenzie cumpărător verificat',
+            reviewBody: this.clampSchemaText(r.reviewBody.replace(/\s+/g, ' ').trim(), 2000),
+          };
+        });
       }
     }
 
@@ -1679,9 +1802,9 @@ export class SEOManager {
         itemListElement: products.map((p, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          name: p.title,
+          name: this.sanitizeProductSchemaName(p),
           url: this.buildCanonicalUrl(this.buildProductUrl(p)),
-          image: p.images?.[0]?.startsWith('http') ? p.images[0] : this.buildCanonicalUrl(p.images?.[0] || ''),
+          image: this.sanitizeSchemaImages(p.images)[0],
         })),
       },
     };
