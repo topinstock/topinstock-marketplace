@@ -23,7 +23,7 @@
       "reviewsCount": 69,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:05.162Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-19T22:20:15.666Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -55,12 +55,19 @@
       ],
       "sizes": [],
       "colors": [],
-      "attributes": null,
+      "attributes": {
+        "Brand": "Grünberg",
+        "brand": "Grünberg",
+        "Marca": "Grünberg",
+        "Brand / Producător": "Grünberg",
+        "Garanție": "24 luni",
+        "Stare produs": "Nou"
+      },
       "rating": 4.699999999999999,
       "reviewsCount": 64,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:00.811Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-31T00:00:00.000Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -77,7 +84,7 @@
     {
       "id": "cmuvusrqo00eu131fue8to9ly",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvuntzt000mhq5tsmn2ss06",
+      "categoryId": "cmv7u9dw5000k14gbno7y0t0b",
       "title": "Cadou de Craciun- Set de vase de gătit din aluminiu, 10 piese",
       "slug": "cadou-de-craciun-set-de-vase-de-gatit-din-aluminiu-10-piese-1047044482",
       "price": 429,
@@ -95,7 +102,7 @@
       "reviewsCount": 61,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:02.448Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-27T21:41:15.497Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -103,9 +110,9 @@
         "isVerified": true
       },
       "category": {
-        "id": "cmuvuntzt000mhq5tsmn2ss06",
-        "name": "Oale",
-        "slug": "oale"
+        "id": "cmv7u9dw5000k14gbno7y0t0b",
+        "name": "Seturi de Oale & Tigăi",
+        "slug": "seturi-oale-si-tigai"
       },
       "description": ""
     },
@@ -130,7 +137,7 @@
       "reviewsCount": 60,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:01.068Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-19T22:20:15.662Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -197,12 +204,19 @@
       ],
       "sizes": [],
       "colors": [],
-      "attributes": null,
+      "attributes": {
+        "Brand": "Grünberg",
+        "brand": "Grünberg",
+        "Marca": "Grünberg",
+        "Brand / Producător": "Grünberg",
+        "Garanție": "24 luni",
+        "Stare produs": "Nou"
+      },
       "rating": 4.6,
       "reviewsCount": 52,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:00.670Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-31T00:00:00.000Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -316,80 +330,7 @@
       "reviewsCount": 76,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:05.176Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
-      "vendor": {
-        "id": "cmuul4drh0002qmgwo3xxew3l",
-        "storeName": "TOPinStock",
-        "slug": "topinstock-oficial",
-        "isVerified": true
-      },
-      "category": {
-        "id": "cmuvuntzt000mhq5tsmn2ss06",
-        "name": "Oale",
-        "slug": "oale"
-      },
-      "description": ""
-    },
-    {
-      "id": "cmuvussi000ik131fnh9pn54d",
-      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvuntzt000mhq5tsmn2ss06",
-      "title": "Set de vase de gătit cu 9 piese BH 6918",
-      "slug": "set-de-vase-de-gatit-cu-9-piese-bh-6918-1112789838",
-      "price": 389,
-      "originalPrice": null,
-      "discountPercentage": null,
-      "stock": 64,
-      "sku": "TIS-1547710876",
-      "images": [
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1832/prod/QC_PREP/20260302/17/72720c9d-bb78-3286-8ded-02af68f58bfd/1_org_zoom.jpg",
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1805/prod/QC_PREP/20251229/14/a04390eb-b4a3-38dc-bed0-0d12a1c5ad73/1_org_zoom.jpg",
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1832/prod/QC_PREP/20260302/17/8ea8fd26-88de-3ec1-af6a-a57ef5737840/1_org_zoom.jpg"
-      ],
-      "sizes": [],
-      "colors": [],
-      "attributes": null,
-      "rating": 5,
-      "reviewsCount": 75,
-      "isPublished": true,
-      "createdAt": "2026-10-05T23:01:03.432Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
-      "vendor": {
-        "id": "cmuul4drh0002qmgwo3xxew3l",
-        "storeName": "TOPinStock",
-        "slug": "topinstock-oficial",
-        "isVerified": true
-      },
-      "category": {
-        "id": "cmuvuntzt000mhq5tsmn2ss06",
-        "name": "Oale",
-        "slug": "oale"
-      },
-      "description": ""
-    },
-    {
-      "id": "cmuvust6f00km131fpx27qzwa",
-      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvuntzt000mhq5tsmn2ss06",
-      "title": "Set de vase de gătit din oțel inoxidabil, 10 piese",
-      "slug": "set-de-vase-de-gatit-din-otel-inoxidabil-10-piese-1123161716",
-      "price": 389,
-      "originalPrice": null,
-      "discountPercentage": null,
-      "stock": 73,
-      "sku": "TIS-1566428679",
-      "images": [
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1843/prod/QC_PREP/20260324/17/a4b4a8f3-60a7-34f6-a618-947341f79ed0/1_org_zoom.jpg",
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1843/prod/QC_PREP/20260324/17/de27650a-d9a9-3b8a-a279-b1d09f12ee87/1_org_zoom.jpg"
-      ],
-      "sizes": [],
-      "colors": [],
-      "attributes": null,
-      "rating": 4.699999999999999,
-      "reviewsCount": 74,
-      "isPublished": true,
-      "createdAt": "2026-10-05T23:01:04.311Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-19T22:20:20.726Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -440,41 +381,6 @@
       "description": ""
     },
     {
-      "id": "cmuvussm500j2131f5miswkz0",
-      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvuntzt000mhq5tsmn2ss06",
-      "title": "Termos din oțel inoxidabil, 10 L, 30 x 26 cm, Grunberg GR6710",
-      "slug": "termos-din-otel-inoxidabil-10-l-30-x-26-cm-grunberg-gr6710-1141974012",
-      "price": 499,
-      "originalPrice": null,
-      "discountPercentage": null,
-      "stock": 61,
-      "sku": "TIS-1595838091",
-      "images": [
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1936/prod/QC_PREP/20260502/23/ff1309d1-f233-3d00-999c-65f7bfaeedee/1_org_zoom.jpg"
-      ],
-      "sizes": [],
-      "colors": [],
-      "attributes": null,
-      "rating": 4.899999999999999,
-      "reviewsCount": 73,
-      "isPublished": true,
-      "createdAt": "2026-10-05T23:01:03.581Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
-      "vendor": {
-        "id": "cmuul4drh0002qmgwo3xxew3l",
-        "storeName": "TOPinStock",
-        "slug": "topinstock-oficial",
-        "isVerified": true
-      },
-      "category": {
-        "id": "cmuvuntzt000mhq5tsmn2ss06",
-        "name": "Oale",
-        "slug": "oale"
-      },
-      "description": ""
-    },
-    {
       "id": "cmuvusvb100sc131fotkrm74m",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
       "categoryId": "cmuvunu49001ihq5tz527gis5",
@@ -495,7 +401,7 @@
       "reviewsCount": 72,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:07.070Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-19T22:20:17.676Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -506,42 +412,6 @@
         "id": "cmuvunu49001ihq5tz527gis5",
         "name": "Tigăi",
         "slug": "tigai"
-      },
-      "description": ""
-    },
-    {
-      "id": "cmuvussak00hi131f7fxte32r",
-      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvuntzt000mhq5tsmn2ss06",
-      "title": "Set 4 caserole termoizolante din plastic și oțel inoxidabil 1.5/3/6/12L",
-      "slug": "set-4-caserole-termoizolante-din-plastic-si-otel-inoxidabil-1-5-3-6-12-1159646406",
-      "price": 389,
-      "originalPrice": null,
-      "discountPercentage": null,
-      "stock": 43,
-      "sku": "TIS-1622663861",
-      "images": [
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1911/prod/QC_PREP/20260621/20/960d7afc-c348-3158-881d-112eb9676166/1_org_zoom.jpg",
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1903/prod/QC_PREP/20260621/20/9a6f08e1-0b1c-334a-a4b1-ce404d47c8c5/1_org_zoom.jpg"
-      ],
-      "sizes": [],
-      "colors": [],
-      "attributes": null,
-      "rating": 4.6,
-      "reviewsCount": 72,
-      "isPublished": true,
-      "createdAt": "2026-10-05T23:01:03.164Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
-      "vendor": {
-        "id": "cmuul4drh0002qmgwo3xxew3l",
-        "storeName": "TOPinStock",
-        "slug": "topinstock-oficial",
-        "isVerified": true
-      },
-      "category": {
-        "id": "cmuvuntzt000mhq5tsmn2ss06",
-        "name": "Oale",
-        "slug": "oale"
       },
       "description": ""
     },
@@ -577,6 +447,156 @@
         "id": "cmuvuntzt000mhq5tsmn2ss06",
         "name": "Oale",
         "slug": "oale"
+      },
+      "description": ""
+    },
+    {
+      "id": "cmuvussub00jk131f8cwmwx98",
+      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
+      "categoryId": "cmuvunu49001ihq5tz527gis5",
+      "title": "Tigaie adâncă din oțel inoxidabil Zurich cu capac ZL-F24",
+      "slug": "tigaie-adanca-din-otel-inoxidabil-zurich-cu-capac-zl-f24-1159636009",
+      "price": 119,
+      "originalPrice": null,
+      "discountPercentage": null,
+      "stock": 52,
+      "sku": "TIS-1622647320",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1896/prod/QC_PREP/20260621/14/b401934e-17c7-390e-9dff-b70600ef813f/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1937/prod/QC_PREP/20260621/14/aaed8918-8227-3d0d-ab5c-d559491182b6/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [],
+      "attributes": null,
+      "rating": 4.8,
+      "reviewsCount": 71,
+      "isPublished": true,
+      "createdAt": "2026-10-05T23:01:03.875Z",
+      "updatedAt": "2026-10-27T21:41:15.446Z",
+      "vendor": {
+        "id": "cmuul4drh0002qmgwo3xxew3l",
+        "storeName": "TOPinStock",
+        "slug": "topinstock-oficial",
+        "isVerified": true
+      },
+      "category": {
+        "id": "cmuvunu49001ihq5tz527gis5",
+        "name": "Tigăi",
+        "slug": "tigai"
+      },
+      "description": ""
+    },
+    {
+      "id": "cmuvusten00lm131fl5m8xe4n",
+      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
+      "categoryId": "cmuvunu54001ohq5tumgtrt9u",
+      "title": "Mașină de umplut cârnați orizontală din oțel inoxidabil, 3 kg, Grunberg GR3182",
+      "slug": "masina-de-umplut-carnati-orizontala-din-otel-inoxidabil-3-kg-grunberg--1051174976",
+      "price": 469,
+      "originalPrice": null,
+      "discountPercentage": null,
+      "stock": 30,
+      "sku": "TIS-1454223441",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1790/prod/QC_PREP/20251116/13/9131356d-c407-3c42-a66b-c5bdfe79cfe1/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [],
+      "attributes": {
+        "Brand": "Grünberg",
+        "brand": "Grünberg",
+        "Marca": "Grünberg",
+        "Brand / Producător": "Grünberg",
+        "Garanție": "24 luni",
+        "Stare produs": "Nou"
+      },
+      "rating": 5,
+      "reviewsCount": 70,
+      "isPublished": true,
+      "createdAt": "2026-10-05T23:01:04.607Z",
+      "updatedAt": "2026-10-31T00:00:00.000Z",
+      "vendor": {
+        "id": "cmuul4drh0002qmgwo3xxew3l",
+        "storeName": "TOPinStock",
+        "slug": "topinstock-oficial",
+        "isVerified": true
+      },
+      "category": {
+        "id": "cmuvunu54001ohq5tumgtrt9u",
+        "name": "Mașini de tocat carne",
+        "slug": "masini-de-tocat-carne"
+      },
+      "description": ""
+    },
+    {
+      "id": "cmuvuss2u00gg131fc7z9s2t7",
+      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
+      "categoryId": "cmuvuntzt000mhq5tsmn2ss06",
+      "title": "Set de oale și tigăi (6 piese) Metallic Line Carbon Pro Edition",
+      "slug": "set-de-oale-si-tigai-6-piese-metallic-line-carbon-pro-edition-1112748103",
+      "price": 349,
+      "originalPrice": null,
+      "discountPercentage": null,
+      "stock": 34,
+      "sku": "TIS-1547628167",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1718/prod/QC_PREP/20250731/07/db600c43-63ff-39f9-994d-0e106460e3a3/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1716/prod/QC_PREP/20250731/07/2bfe2f7c-0df6-3cdb-976c-fe5c2df922fc/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [],
+      "attributes": null,
+      "rating": 4.699999999999999,
+      "reviewsCount": 69,
+      "isPublished": true,
+      "createdAt": "2026-10-05T23:01:02.886Z",
+      "updatedAt": "2026-10-27T21:40:47.018Z",
+      "vendor": {
+        "id": "cmuul4drh0002qmgwo3xxew3l",
+        "storeName": "TOPinStock",
+        "slug": "topinstock-oficial",
+        "isVerified": true
+      },
+      "category": {
+        "id": "cmuvuntzt000mhq5tsmn2ss06",
+        "name": "Oale",
+        "slug": "oale"
+      },
+      "description": ""
+    },
+    {
+      "id": "cmuvust2a00k2131f1wz8tjno",
+      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
+      "categoryId": "cmuvunu49001ihq5tz527gis5",
+      "title": "Set de tigăi cu strat de granit, 3 piese",
+      "slug": "set-de-tigai-cu-strat-de-granit-3-piese-1136277125",
+      "price": 319,
+      "originalPrice": null,
+      "discountPercentage": null,
+      "stock": 30,
+      "sku": "TIS-1587771689",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1859/prod/QC_PREP/20260421/19/cc36ed6b-16f1-384b-84f4-e012f0e1f5fe/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1859/prod/QC_PREP/20260421/19/11d06a9c-e95f-34a5-ad0d-443bfd531340/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [],
+      "attributes": null,
+      "rating": 4.699999999999999,
+      "reviewsCount": 69,
+      "isPublished": true,
+      "createdAt": "2026-10-05T23:01:04.163Z",
+      "updatedAt": "2026-10-29T00:00:00.000Z",
+      "vendor": {
+        "id": "cmuul4drh0002qmgwo3xxew3l",
+        "storeName": "TOPinStock",
+        "slug": "topinstock-oficial",
+        "isVerified": true
+      },
+      "category": {
+        "id": "cmuvunu49001ihq5tz527gis5",
+        "name": "Tigăi",
+        "slug": "tigai"
       },
       "description": ""
     }
@@ -639,7 +659,7 @@
       "reviewsCount": 75,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:05.963Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-19T22:20:16.370Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -657,7 +677,7 @@
       "id": "cmuvusu9d00oq131ful5ozijy",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
       "categoryId": "cmuvunu4u001mhq5tyuw6crbs",
-      "title": "Bicicletă pentru copii, 18\", BIC18ROZ (roz)",
+      "title": "Bicicletă pentru copii, 18\", Splendor BIC18ROZ (roz)",
       "slug": "bicicleta-pentru-copii-18-bic18roz-roz-1115572060",
       "price": 1059,
       "originalPrice": null,
@@ -669,12 +689,19 @@
       ],
       "sizes": [],
       "colors": [],
-      "attributes": null,
+      "attributes": {
+        "Brand": "Splendor",
+        "brand": "Splendor",
+        "Marca": "Splendor",
+        "Brand / Producător": "Splendor",
+        "Garanție": "24 luni",
+        "Stare produs": "Nou"
+      },
       "rating": 4.6,
       "reviewsCount": 72,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:05.713Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-31T00:00:00.000Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -692,7 +719,7 @@
       "id": "cmuvusufx00pq131fls7c9ajz",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
       "categoryId": "cmuvunu4u001mhq5tyuw6crbs",
-      "title": "Bicicletă pentru copii, 16\", BIC16ROZ (roz)",
+      "title": "Bicicletă pentru copii, 16\", Splendor BIC16ROZ (roz)",
       "slug": "bicicleta-pentru-copii-16-bic16roz-roz-1115691958",
       "price": 1589,
       "originalPrice": null,
@@ -704,12 +731,19 @@
       ],
       "sizes": [],
       "colors": [],
-      "attributes": null,
+      "attributes": {
+        "Brand": "Splendor",
+        "brand": "Splendor",
+        "Marca": "Splendor",
+        "Brand / Producător": "Splendor",
+        "Garanție": "24 luni",
+        "Stare produs": "Nou"
+      },
       "rating": 4.899999999999999,
       "reviewsCount": 68,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:05.949Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-31T00:00:00.000Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -732,7 +766,7 @@
       "price": 329,
       "originalPrice": null,
       "discountPercentage": null,
-      "stock": 28,
+      "stock": 30,
       "sku": "TIS-1595839354",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1935/prod/QC_PREP/20260503/01/b5b24178-2d55-3b70-8a3b-1b816662b9df/1_org_zoom.jpg"
@@ -744,7 +778,7 @@
       "reviewsCount": 68,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:02.462Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-29T00:00:00.000Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -779,7 +813,7 @@
       "reviewsCount": 65,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:07.059Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-19T22:20:23.190Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -797,24 +831,31 @@
       "id": "cmuvusthr00m2131f3znuavyx",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
       "categoryId": "cmuvunu4u001mhq5tyuw6crbs",
-      "title": "Bicicletă pentru copii, 20\", BIC20GRI (gri)",
+      "title": "Bicicletă pentru copii, 20\", Splendor BIC20GRI (gri)",
       "slug": "bicicleta-pentru-copii-20-bic20gri-gri-1115555626",
       "price": 939,
       "originalPrice": null,
       "discountPercentage": null,
-      "stock": 28,
+      "stock": 30,
       "sku": "TIS-1552334790",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1835/prod/QC_PREP/20260307/14/cb528b48-7ad1-313f-b236-deb3d97bef9e/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "attributes": null,
+      "attributes": {
+        "Brand": "Splendor",
+        "brand": "Splendor",
+        "Marca": "Splendor",
+        "Brand / Producător": "Splendor",
+        "Garanție": "24 luni",
+        "Stare produs": "Nou"
+      },
       "rating": 4.8,
       "reviewsCount": 61,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:04.719Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-31T00:00:00.000Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -832,7 +873,7 @@
       "id": "cmuvusrua00fc131ftl0rbxog",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
       "categoryId": "cmuvunu4u001mhq5tyuw6crbs",
-      "title": "Bicicletă pentru copii, 20\", BIC20B (albastră)",
+      "title": "Bicicletă pentru copii, 20\", Splendor BIC20B (albastră)",
       "slug": "bicicleta-pentru-copii-20-bic20b-albastra-1115539590",
       "price": 949,
       "originalPrice": null,
@@ -844,12 +885,19 @@
       ],
       "sizes": [],
       "colors": [],
-      "attributes": null,
+      "attributes": {
+        "Brand": "Splendor",
+        "brand": "Splendor",
+        "Marca": "Splendor",
+        "Brand / Producător": "Splendor",
+        "Garanție": "24 luni",
+        "Stare produs": "Nou"
+      },
       "rating": 4.699999999999999,
       "reviewsCount": 59,
       "isPublished": true,
       "createdAt": "2026-10-05T23:01:02.578Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
+      "updatedAt": "2026-10-31T00:00:00.000Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -865,41 +913,6 @@
     }
   ],
   "sec4": [
-    {
-      "id": "cmuvusqhj008q131fsrjrw5vy",
-      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvuntye000chq5tkhrekvjm",
-      "title": "Radiator electric cu ulei VC11, 11 aripioare, termostat, 3 niveluri de putere, max. 2500 W",
-      "slug": "radiator-electric-cu-ulei-vc11-11-aripioare-termostat-3-niveluri-de-pu-1027437138",
-      "price": 309,
-      "originalPrice": null,
-      "discountPercentage": null,
-      "stock": 64,
-      "sku": "TIS-1424275055",
-      "images": [
-        "https://cdn.dsmcdn.com/mnresize/400/-/ty1775/prod/QC_PREP/20251017/09/bd77c5b1-2fc9-347c-8f01-10713ec11bac/1_org_zoom.jpg"
-      ],
-      "sizes": [],
-      "colors": [],
-      "attributes": null,
-      "rating": 4.8,
-      "reviewsCount": 71,
-      "isPublished": true,
-      "createdAt": "2026-10-05T23:01:00.823Z",
-      "updatedAt": "2026-10-18T23:22:18.055Z",
-      "vendor": {
-        "id": "cmuul4drh0002qmgwo3xxew3l",
-        "storeName": "TOPinStock",
-        "slug": "topinstock-oficial",
-        "isVerified": true
-      },
-      "category": {
-        "id": "cmuvuntye000chq5tkhrekvjm",
-        "name": "Calorifere tip panou",
-        "slug": "calorifere-tip-panou"
-      },
-      "description": ""
-    },
     {
       "id": "cmuvusqvu00aq131flz6r9ztn",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
@@ -975,32 +988,37 @@
       "description": ""
     },
     {
-      "id": "cmv6o2kz5012pmcy55xt3d31h",
+      "id": "cmvaeeqh20mquksv9xin2m8pv",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmv7u9dvi000e14gbexrco1wr",
-      "title": "Pachet promo: 5 buc x Sita pentru filtru / cafetiera electrica , Victronic F602",
-      "slug": "pachet-promo-5-buc-x-sita-pentru-filtru-cafetiera-electrica-victronic-f602",
-      "price": 29,
-      "originalPrice": 39,
-      "discountPercentage": 26,
-      "stock": 51,
-      "sku": "TIS-VIC-200696",
+      "categoryId": "cmuvuntye000chq5tkhrekvjm",
+      "title": "Convector Electric Clasic, TOPinStock, 2000W, 3 Trepte de Putere, Termostat, 53x19.8x38 cm, Alb",
+      "slug": "convector-electric-clasic-topinstock-2000w-3-trepte-de-putere-termostat-53x198x",
+      "price": 149,
+      "originalPrice": null,
+      "discountPercentage": null,
+      "stock": 94,
+      "sku": "TIS-TEO-30799",
       "images": [
-        "https://www.victronic.ro/img/pachet-promo-5-buc-x-sita-pentru-filtru-cafetiera-electrica-victronic-f602_viq7-38366-large.jpg"
+        "https://images-teomarket.s3.eu-central-1.amazonaws.com/6426485505689/classic-small-convection-2000w-european-standard-white-6645bbf284f7f.jpg"
       ],
       "sizes": [],
-      "colors": [],
+      "colors": [
+        "Alb"
+      ],
       "attributes": {
-        "Brand": "Victronic",
+        "Brand": "TOPinStock",
         "Stare produs": "Nou",
         "Garanție": "24 luni",
-        "Origine": "Magazin Oficial Victronic"
+        "Distribuitor": "TOPinStock",
+        "Origine": "Magazin Oficial Partener",
+        "Cod EAN": "6426485505689",
+        "Cod Producător": "130315"
       },
-      "rating": 4.7,
+      "rating": 4.8,
       "reviewsCount": 28,
       "isPublished": true,
-      "createdAt": "2026-10-13T12:38:10.860Z",
-      "updatedAt": "2026-10-18T23:22:19.030Z",
+      "createdAt": "2026-10-16T03:18:46.404Z",
+      "updatedAt": "2026-12-07T04:47:05.873Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -1008,16 +1026,16 @@
         "isVerified": true
       },
       "category": {
-        "id": "cmv7u9dvi000e14gbexrco1wr",
-        "name": "Espressoare & Cafetiere",
-        "slug": "espressoare-cafetiere"
+        "id": "cmuvuntye000chq5tkhrekvjm",
+        "name": "Calorifere tip panou",
+        "slug": "calorifere-tip-panou"
       },
       "description": ""
     },
     {
       "id": "cmv7ucaki00d1een1kv0t9t9p",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvunut90066hq5t5l89y9ba",
+      "categoryId": "cmuvuntye000chq5tkhrekvjm",
       "title": "Aeroterma cu aer cald portabila cu ventilator, 2000W, 3 trepte de putere, Protectie la Supraincalzire, Rosberg, negru",
       "slug": "aeroterma-cu-aer-cald-portabila-cu-ventilator-2500w-3-trepte-de-putere-protectie-la-supraincalzire-rosberg-negru",
       "price": 69,
@@ -1042,7 +1060,7 @@
       "reviewsCount": 27,
       "isPublished": true,
       "createdAt": "2026-10-14T08:21:27.804Z",
-      "updatedAt": "2026-10-18T00:56:04.286Z",
+      "updatedAt": "2026-12-07T04:45:05.374Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -1050,44 +1068,46 @@
         "isVerified": true
       },
       "category": {
-        "id": "cmuvunut90066hq5t5l89y9ba",
-        "name": "Îngrijire personală",
-        "slug": "ingrijire-personala"
+        "id": "cmuvuntye000chq5tkhrekvjm",
+        "name": "Calorifere tip panou",
+        "slug": "calorifere-tip-panou"
       },
       "description": ""
     },
     {
-      "id": "cmvaeeqh20mqsksv9duzd7j2a",
+      "id": "cmv7ucang00raeen138nb36p4",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmvaeejxu00e4ksv95hdx55mo",
-      "title": "Mini Incalzitor pentru Birou, TOPinStock, Incalzire si Racire, 1000-1200W, cu Lumini, cu Maner, Lungime Cablu 1.5 m, 3 Trepte de Temperatura, 15.3x13.8x22.5 cm, Alb",
-      "slug": "mini-incalzitor-pentru-birou-topinstock-incalzire-si-racire-1000-1200w-cu-lumin",
-      "price": 139,
-      "originalPrice": 179,
-      "discountPercentage": 20,
-      "stock": 20,
-      "sku": "TIS-TEO-31377",
+      "categoryId": "cmuvuntye000chq5tkhrekvjm",
+      "title": "Convector cu telecomanda Voltz, 2000W, 4 moduri, 5-45 grade C, temporizator, afisaj LED, alb",
+      "slug": "convector-cu-telecomanda-voltz-2000w-4-moduri-5-45-grade-c-temporizator-afisaj-led-alb",
+      "price": 299,
+      "originalPrice": 429,
+      "discountPercentage": 30,
+      "stock": 50,
+      "sku": "OV51974B",
       "images": [
-        "https://images-teomarket.s3.eu-central-1.amazonaws.com/6426485511468/mini-incalzitor-pentru-birou-flippy-incalzire-si-racire-1000-1200w-cu-lumini-cu-maner-lungime-cablu--66e96c025f797.jpg"
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/3328.jpg?v=1765806111",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/4327_fdb3d800-ee8a-4b94-983e-7d1b347e8bb2.jpg?v=1765806114",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/4328_d4bf1584-d70c-48b7-a939-462e431fb32c.jpg?v=1765806116",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/4329_50f975d2-57c3-46c3-8ed8-8788dad3b9e9.jpg?v=1765806117",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/4330_460fff25-b106-4ae5-bdc8-e0ca620c74d7.jpg?v=1765806119",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/4331_bb555f5d-d00a-4794-a6c0-1b4e19ce8102.jpg?v=1765806118"
       ],
       "sizes": [],
       "colors": [
         "Alb"
       ],
       "attributes": {
-        "Brand": "TOPinStock",
-        "Stare produs": "Nou",
-        "Garanție": "24 luni",
-        "Distribuitor": "TOPinStock",
-        "Origine": "Magazin Oficial Partener",
-        "Cod EAN": "6426485511468",
-        "Cod Producător": "130893"
+        "brand": "Voltz",
+        "source": "kitchentools.ro",
+        "garantie": "24 luni",
+        "livrare": "Livrare 24-48h prin curier rapid"
       },
-      "rating": 4.8,
-      "reviewsCount": 27,
+      "rating": 5,
+      "reviewsCount": 26,
       "isPublished": true,
-      "createdAt": "2026-10-16T03:18:46.404Z",
-      "updatedAt": "2026-10-18T23:22:30.141Z",
+      "createdAt": "2026-10-14T08:21:27.907Z",
+      "updatedAt": "2026-10-27T21:40:47.613Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -1095,25 +1115,104 @@
         "isVerified": true
       },
       "category": {
-        "id": "cmvaeejxu00e4ksv95hdx55mo",
-        "name": "Incalzire si climatizare",
-        "slug": "incalzire-si-climatizare"
+        "id": "cmuvuntye000chq5tkhrekvjm",
+        "name": "Calorifere tip panou",
+        "slug": "calorifere-tip-panou"
       },
       "description": ""
     },
     {
-      "id": "cmv7ucam200ljeen1vxmncoux",
+      "id": "cmuvusqxc00ay131fm7ml39zu",
       "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmuvunut90066hq5t5l89y9ba",
-      "title": "Aeroterma Rosberg portabila cu ventilator, 2 Trepte, 3 moduri rece-cald-fierbinte, 2000 W, Protectie la Supraincalzire,",
-      "slug": "aeroterma-rosberg-portabila-cu-ventilator-2-trepte-3-moduri-rece-cald-fierbinte-2000-w-protectie-la-supraincalzire",
-      "price": 69,
-      "originalPrice": 99,
-      "discountPercentage": 33,
-      "stock": 50,
-      "sku": "R51970A BLACK",
+      "categoryId": "cmuvuntye000chq5tkhrekvjm",
+      "title": "Mini-radiator electric cu ulei MC9, 9 elemente, 1000W, 41 x 13 x 42.50cm, Radiator subțire",
+      "slug": "mini-radiator-electric-cu-ulei-mc9-9-elemente-1000w-41-x-13-x-42-50cm--1205998052",
+      "price": 159,
+      "originalPrice": null,
+      "discountPercentage": null,
+      "stock": 31,
+      "sku": "TIS-1696162980",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/6040.jpg?v=1759891262"
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1964/prod/QC_PREP/20260925/23/a5bdd2e7-00a7-302d-9061-b97fcd5e7521/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [],
+      "attributes": null,
+      "rating": 4.8,
+      "reviewsCount": 26,
+      "isPublished": true,
+      "createdAt": "2026-10-05T23:01:01.392Z",
+      "updatedAt": "2026-10-19T22:20:14.569Z",
+      "vendor": {
+        "id": "cmuul4drh0002qmgwo3xxew3l",
+        "storeName": "TOPinStock",
+        "slug": "topinstock-oficial",
+        "isVerified": true
+      },
+      "category": {
+        "id": "cmuvuntye000chq5tkhrekvjm",
+        "name": "Calorifere tip panou",
+        "slug": "calorifere-tip-panou"
+      },
+      "description": ""
+    },
+    {
+      "id": "cmv6o2kr900dpmcy5sxw5tb95",
+      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
+      "categoryId": "cmuvuntye000chq5tkhrekvjm",
+      "title": "Calorifer electric cu ulei, 5 elementi, cu termostat, 3 trepte de putere, max 1000 W, Victronic VC5",
+      "slug": "calorifer-electric-cu-ulei-5-elementi-cu-termostat-3-trepte-de-putere-max-1",
+      "price": 189,
+      "originalPrice": null,
+      "discountPercentage": null,
+      "stock": 30,
+      "sku": "TIS-VIC-200246",
+      "images": [
+        "https://www.victronic.ro/img/calorifer-electric-cu-ulei-5-elementi-cu-termostat-3-trepte-de-putere-max-1000-w-victronic-vc5_viq7-34650-large.jpg"
+      ],
+      "sizes": [],
+      "colors": [],
+      "attributes": {
+        "Brand": "Victronic",
+        "Stare produs": "Nou",
+        "Garanție": "24 luni",
+        "Origine": "Magazin Oficial Victronic"
+      },
+      "rating": 4.7,
+      "reviewsCount": 26,
+      "isPublished": true,
+      "createdAt": "2026-10-13T12:38:10.576Z",
+      "updatedAt": "2026-12-07T04:45:20.327Z",
+      "vendor": {
+        "id": "cmuul4drh0002qmgwo3xxew3l",
+        "storeName": "TOPinStock",
+        "slug": "topinstock-oficial",
+        "isVerified": true
+      },
+      "category": {
+        "id": "cmuvuntye000chq5tkhrekvjm",
+        "name": "Calorifere tip panou",
+        "slug": "calorifere-tip-panou"
+      },
+      "description": ""
+    },
+    {
+      "id": "cmv7ucaj20076een1vtldrfqy",
+      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
+      "categoryId": "cmuvuntye000chq5tkhrekvjm",
+      "title": "Aeroterma de birou cu ventilator, 500W, protectie supraincalzire, indicator LED, senzor rasturnare, tehnologie ceramica, Rosberg",
+      "slug": "incalzitor-ceramic-ptc-500w-protectie-supraincalzire-indicator-led-senzor-rasturnare-tehnologie-ceramica-rosberg",
+      "price": 89,
+      "originalPrice": 129,
+      "discountPercentage": 31,
+      "stock": 50,
+      "sku": "R51970K",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/11228.jpg?v=1761117805",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/kitchen-40_72eb2a66-4a40-41c4-bf5c-899fb6c01b5f.jpg?v=1772628225",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/kitchen-41_6527317f-5bf3-45cf-a6d4-70ca0b20fc94.jpg?v=1772628226",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/kitchen-42_5316e2fc-5750-45fd-8ee3-91f44b52bce5.jpg?v=1772628226",
+        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/kitchen-43_cef7ebed-c525-4101-9721-e5478ef9ea87.jpg?v=1772628225"
       ],
       "sizes": [],
       "colors": [],
@@ -1123,11 +1222,11 @@
         "garantie": "24 luni",
         "livrare": "Livrare 24-48h prin curier rapid"
       },
-      "rating": 4.7,
-      "reviewsCount": 26,
+      "rating": 5,
+      "reviewsCount": 24,
       "isPublished": true,
-      "createdAt": "2026-10-14T08:21:27.856Z",
-      "updatedAt": "2026-10-16T03:58:02.545Z",
+      "createdAt": "2026-10-14T08:21:27.752Z",
+      "updatedAt": "2026-12-07T04:45:05.374Z",
       "vendor": {
         "id": "cmuul4drh0002qmgwo3xxew3l",
         "storeName": "TOPinStock",
@@ -1135,52 +1234,9 @@
         "isVerified": true
       },
       "category": {
-        "id": "cmuvunut90066hq5t5l89y9ba",
-        "name": "Îngrijire personală",
-        "slug": "ingrijire-personala"
-      },
-      "description": ""
-    },
-    {
-      "id": "cmv7ucahd0003een1mjvv8dow",
-      "vendorId": "cmuul4drh0002qmgwo3xxew3l",
-      "categoryId": "cmv7u9dvi000e14gbexrco1wr",
-      "title": "Cafetiera cu filtru, 750W, 1.5 litri, 12 cesti, functie mentinere cald, anti-picurare, Oliver Voltz, gama Nice, crem",
-      "slug": "cafetiera-cu-filtru-750w-1-5-litri-12-cesti-functie-mentinere-cald-anti-picurare-oliver-voltz-gama-nice-crem",
-      "price": 129,
-      "originalPrice": 249,
-      "discountPercentage": 48,
-      "stock": 50,
-      "sku": "OV51170PR",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/kafemashina-oliver-voltz-ov51170w-700w-kapacitet-125-litra-byala-3.jpg?v=1791536089",
-        "https://cdn.shopify.com/s/files/1/0916/2634/0618/files/kafemashina-oliver-voltz-ov51170w-700w-kapacitet-125-litra-byala-4.jpg?v=1791536089"
-      ],
-      "sizes": [],
-      "colors": [
-        "Crem"
-      ],
-      "attributes": {
-        "brand": "Oliver Voltz",
-        "source": "kitchentools.ro",
-        "garantie": "24 luni",
-        "livrare": "Livrare 24-48h prin curier rapid"
-      },
-      "rating": 4.6,
-      "reviewsCount": 26,
-      "isPublished": true,
-      "createdAt": "2026-10-14T08:21:27.693Z",
-      "updatedAt": "2026-10-18T00:56:03.909Z",
-      "vendor": {
-        "id": "cmuul4drh0002qmgwo3xxew3l",
-        "storeName": "TOPinStock",
-        "slug": "topinstock-oficial",
-        "isVerified": true
-      },
-      "category": {
-        "id": "cmv7u9dvi000e14gbexrco1wr",
-        "name": "Espressoare & Cafetiere",
-        "slug": "espressoare-cafetiere"
+        "id": "cmuvuntye000chq5tkhrekvjm",
+        "name": "Calorifere tip panou",
+        "slug": "calorifere-tip-panou"
       },
       "description": ""
     }
